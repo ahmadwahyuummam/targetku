@@ -4,6 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ahmad Wahyu Ummams' Goals — Content &amp; Affiliate Planner</title>
+
+    <!-- FAVICON & APP ICON MULTI-DEVICE (PC, Laptop, Tablet, HP - 16x16, 32x32, 180x180) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="any"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%230a111e' stroke='%232dd4bf' stroke-width='3'/%3E%3Cpath d='M12 49 C20 40, 31 36, 41 37 C32 39, 22 44, 12 49 Z' fill='%23f5b916'/%3E%3Ccircle cx='31' cy='21' r='4.2' fill='%23ffffff'/%3E%3Cpath d='M19 42 C24 34, 27 29, 25 27 C23 26, 19 29, 17 31 C20 26, 25 24, 30 25 C35 25, 40 21, 45 16 C41 23, 36 29, 30 33 L24 41 Z' fill='%23ffffff'/%3E%3Cpath d='M28 42 L38 30 L44 37 L49 33 L54 42 L49 42 L45 37 L41 41 L37 36 L31 42 Z' fill='%23ffffff'/%3E%3Cpath d='M50 8 L51.8 13.2 L57 15 L51.8 16.8 L50 22 L48.2 16.8 L43 15 L48.2 13.2 Z' fill='%23f5b916'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a111e'/%3E%3Cpath d='M12 49 C20 40, 31 36, 41 37 C32 39, 22 44, 12 49 Z' fill='%23f5b916'/%3E%3Ccircle cx='31' cy='21' r='4.2' fill='%23ffffff'/%3E%3Cpath d='M19 42 C24 34, 27 29, 25 27 C23 26, 19 29, 17 31 C20 26, 25 24, 30 25 C35 25, 40 21, 45 16 C41 23, 36 29, 30 33 L24 41 Z' fill='%23ffffff'/%3E%3Cpath d='M28 42 L38 30 L44 37 L49 33 L54 42 L49 42 L45 37 L41 41 L37 36 L31 42 Z' fill='%23ffffff'/%3E%3Cpath d='M50 8 L51.8 13.2 L57 15 L51.8 16.8 L50 22 L48.2 16.8 L43 15 L48.2 13.2 Z' fill='%23f5b916'/%3E%3C/svg%3E"
+    />
+    <meta name="theme-color" content="#070b12" />
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -83,6 +98,66 @@
       class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 max-w-sm w-auto sm:w-full pointer-events-none"
     ></div>
 
+    <!-- MODAL CLOUD SYNC SETTINGS -->
+    <div
+      id="syncModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    >
+      <div
+        class="panel-card max-w-lg w-full rounded-2xl p-5 sm:p-6 border border-teal-500/35 space-y-4"
+      >
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-white">
+              ☁️ Pengaturan Auto-Sync Lintas Perangkat &amp; Akun Google
+            </h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              Agar perubahan di Device A otomatis terupdate di Device B secara real-time tanpa perlu kirim ulang link, tempel URL
+              <span class="text-teal-300 font-mono">Firebase Realtime DB (.json)</span> atau
+              <span class="text-cyan-300 font-mono">Google Apps Script Web App</span>.
+              Jika dikosongkan, tombol <b>Save</b> &amp; <b>Copy Sync Link</b> tetap membawa seluruh data melalui URL otomatis.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-300 mb-1">
+              Cloud Endpoint URL (Opsional — untuk Real-Time Auto Sync semua device)
+            </label>
+            <input
+              id="cloudEndpointInput"
+              type="url"
+              placeholder="https://nama-project-default-rtdb.firebaseio.com/ummam_goals.json"
+              class="w-full px-3 py-2 rounded-xl bg-[#070b12] border border-teal-500/35 font-mono text-xs text-teal-200 placeholder-slate-500 outline-none"
+            />
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span id="syncLastInfo" class="text-[11px] font-mono text-slate-400">
+              Status: Tersimpan Lokal + URL Sync
+            </span>
+            <div class="flex items-center gap-2">
+              <button
+                id="btnCloseSyncModal"
+                type="button"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer"
+              >
+                Tutup
+              </button>
+              <button
+                id="btnSaveCloudConfig"
+                type="button"
+                class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-500 hover:bg-teal-400 text-slate-950 transition cursor-pointer"
+              >
+                Simpan &amp; Sync Sekarang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL RESET -->
     <div
       id="resetModal"
       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
@@ -127,39 +202,68 @@
       class="sticky top-0 z-40 bg-[#070b12]/90 backdrop-blur-md border-b border-teal-500/15"
     >
       <div
-        class="max-w-7xl mx-auto px-3 sm:px-6 py-3.5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4"
+        class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-4"
       >
-        <div class="flex items-center gap-3 min-w-0">
+        <!-- POJOK KIRI ATAS: MINI LOGO EMBLEM (RESPONSIF PC, LAPTOP, TABLET, HP) -->
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div
-            class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-teal-500/25 via-cyan-500/20 to-amber-500/20 border border-teal-400/40 flex items-center justify-center shrink-0"
+            class="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-[#0a111e] border border-teal-400/50 shadow-[0_0_14px_rgba(45,212,191,0.22)] flex items-center justify-center shrink-0 overflow-hidden"
+            title="Ahmad Wahyu Ummams' Goals"
           >
             <svg
-              class="w-5 h-5 sm:w-6 sm:h-6 text-teal-300"
-              viewBox="0 0 24 24"
+              class="w-5 h-5 sm:w-6 sm:h-6"
+              viewBox="0 0 64 64"
               fill="none"
-              stroke="currentColor"
-              stroke-width="2"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-label="Logo Goals"
             >
-              <rect x="3" y="4" width="18" height="18" rx="3" />
-              <path d="M16 2v4M8 2v4M3 10h18" />
-              <path d="M8 14h3v3H8zM13 14h3" />
+              <!-- Lengkungan Emas Bawah -->
+              <path
+                d="M11 50 C20 40, 31 36, 42 37 C32 39, 22 44, 11 50 Z"
+                fill="#f5b916"
+              />
+              <!-- Kepala Figur Putih -->
+              <circle cx="31" cy="20.5" r="4.3" fill="#ffffff" />
+              <!-- Tubuh Melompat Meraih Bintang -->
+              <path
+                d="M18.5 42.5 C23.5 34.5, 26.8 29.2, 24.8 27.2 C22.8 26, 19 29, 16.8 31.2 C19.8 26, 25 23.8, 30.2 24.8 C35.5 24.8, 40.5 20.8, 45.8 15.5 C41.5 23, 36.2 29, 30.2 33.2 L23.8 41.5 Z"
+                fill="#ffffff"
+              />
+              <!-- Puncak Gunung Putih -->
+              <path
+                d="M28 42.5 L38.2 30 L44.2 37.2 L49.2 33 L54.5 42.5 L49.4 42.5 L45.2 37.2 L41.2 41.2 L37.2 36.2 L31.2 42.5 Z"
+                fill="#ffffff"
+              />
+              <!-- Bintang Emas 4 Sudut -->
+              <path
+                d="M50.5 7.5 L52.4 12.8 L57.8 14.7 L52.4 16.6 L50.5 22 L48.6 16.6 L43.2 14.7 L48.6 12.8 Z"
+                fill="#f5b916"
+              />
             </svg>
           </div>
+
           <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <h1
-                class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate"
+                class="text-sm sm:text-xl font-extrabold tracking-tight text-white truncate"
               >
                 Ahmad Wahyu Ummams' Goals
               </h1>
               <span
-                class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30"
+                class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30"
               >
                 8 Des 2026 – 30 Jun 2027
               </span>
+              <span
+                id="syncStatusBadge"
+                class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                title="Status sinkronisasi data lintas perangkat"
+              >
+                ● Synced
+              </span>
             </div>
             <p
-              class="text-xs text-slate-400 mt-0.5 line-clamp-2 sm:line-clamp-1"
+              class="text-[11px] sm:text-xs text-slate-400 mt-0.5 line-clamp-1"
             >
               205 Hari • 199 Hari Making Content • 1 Minggu = 1 Campaign Clipper
               &amp; Affiliate Type
@@ -170,27 +274,41 @@
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button
             id="btnSaveManual"
-            class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 flex items-center gap-1.5 transition cursor-pointer"
+            class="px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 flex items-center gap-1.5 transition cursor-pointer"
           >
             <span>💾</span> Save
           </button>
           <button
+            id="btnCopyShareLink"
+            class="px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 flex items-center gap-1.5 transition cursor-pointer"
+            title="Salin link dengan data terbaru untuk dibuka di perangkat/akun lain"
+          >
+            <span>🔗</span> Copy Sync Link
+          </button>
+          <button
+            id="btnOpenSyncModal"
+            class="px-3 py-2 rounded-xl text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 flex items-center gap-1.5 transition cursor-pointer"
+            title="Atur Auto-Sync Cloud antar perangkat secara real-time"
+          >
+            <span>☁️</span> Cloud Sync
+          </button>
+          <button
             id="btnUndo"
             disabled
-            class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-500 border border-white/10 flex items-center gap-1.5 transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+            class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-500 border border-white/10 flex items-center gap-1.5 transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
             title="Undo otomatis reset ke 0 setelah 1x24 jam sejak Save"
           >
             <span>↩</span> Undo (<span id="undoCount">0</span>)
           </button>
           <button
             id="btnExportCsv"
-            class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/35 flex items-center gap-1.5 transition cursor-pointer"
+            class="px-3 py-2 rounded-xl text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/35 flex items-center gap-1.5 transition cursor-pointer"
           >
             Export CSV
           </button>
           <button
             id="btnOpenReset"
-            class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 transition cursor-pointer"
+            class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 transition cursor-pointer"
           >
             Reset
           </button>
@@ -201,25 +319,25 @@
         <div class="flex items-center gap-2 min-w-max">
           <button
             data-tab="dashboard"
-            class="tab-trigger nav-btn-active px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 transition cursor-pointer"
+            class="tab-trigger nav-btn-active px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 transition cursor-pointer"
           >
             📊 Dashboard &amp; Grafik Income
           </button>
           <button
             data-tab="checklist"
-            class="tab-trigger px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
+            class="tab-trigger px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
           >
             🎯 Checklist Target &amp; Pencapaian
           </button>
           <button
             data-tab="schedule"
-            class="tab-trigger px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
+            class="tab-trigger px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
           >
             🗓️ Jadwal Harian (205 Hari)
           </button>
           <button
             data-tab="reporting"
-            class="tab-trigger px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
+            class="tab-trigger px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
           >
             📡 Reporting Space
           </button>
@@ -299,7 +417,7 @@
               </h2>
               <p class="text-xs text-slate-400 mt-0.5">
                 Isi nominal Affiliate dan Clipping Lokal per bulan; klik Save
-                atau biarkan otomatis tersimpan.
+                untuk memperbarui penyimpanan &amp; sinkronisasi lintas perangkat.
               </p>
             </div>
             <button
@@ -582,12 +700,11 @@
         </div>
       </section>
 
-      <!-- TAB 4: REPORTING SPACE (TATA LETAK DASHBOARD & GRAFIK INCOME) -->
+      <!-- TAB 4: REPORTING SPACE -->
       <section
         id="panel-reporting"
         class="tab-content hidden space-y-5 sm:space-y-6"
       >
-        <!-- KPI Cards: Total Claimed, Total Unclaimed, Total Keseluruhan, Link Google Sheets -->
         <div
           class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"
         >
@@ -657,7 +774,6 @@
           </div>
         </div>
 
-        <!-- Kolom Link Report Menyatu Saat Save ke G.Sheets + Filter Bulan / Total Keseluruhan -->
         <div class="panel-card rounded-2xl p-4 sm:p-5 space-y-4">
           <div
             class="flex flex-col lg:flex-row lg:items-center justify-between gap-3"
@@ -727,7 +843,6 @@
           </div>
         </div>
 
-        <!-- Form Input Claim / Unclaimed -> Submit ke Total Income & Chart -->
         <div
           class="panel-card rounded-2xl p-4 sm:p-5 space-y-4 border border-teal-400/25"
         >
@@ -804,7 +919,6 @@
           </form>
         </div>
 
-        <!-- Tabel Rekap Claimed vs Unclaimed Berbulan & Total Keseluruhan -->
         <div class="panel-card rounded-2xl p-4 sm:p-5 space-y-4">
           <div>
             <h2 class="text-base sm:text-lg font-bold text-white">
@@ -837,7 +951,6 @@
           </div>
         </div>
 
-        <!-- Chart Gabungan Bulanan / Total Keseluruhan + Pie Total Keseluruhan (Seperti Dashboard) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
           <div class="lg:col-span-8 panel-card rounded-2xl p-4 sm:p-5">
             <h2
@@ -870,7 +983,6 @@
           </div>
         </div>
 
-        <!-- Diagram Lingkaran Setiap Bulan (7 Bulan) -->
         <div class="panel-card rounded-2xl p-4 sm:p-5 space-y-4">
           <h2 class="text-base sm:text-lg font-bold text-white">
             Diagram Lingkaran Claimed &amp; Unclaimed Setiap Bulan (7 Bulan)
@@ -881,7 +993,6 @@
           ></div>
         </div>
 
-        <!-- Riwayat Input Claim / Unclaimed -->
         <div class="panel-card rounded-2xl p-4 sm:p-5 space-y-3">
           <h3 class="text-sm sm:text-base font-bold text-white">
             Riwayat Submit Claim &amp; Unclaimed
@@ -898,6 +1009,7 @@
 
     <script>
       const STORAGE_KEY = "ahmad_wahyu_ummams_goals_planner_v11";
+      const CLOUD_CFG_KEY = "ahmad_wahyu_ummams_cloud_endpoint_v1";
       const MONTHLY_TARGET = 2000000;
       const UNDO_EXPIRY_MS = 24 * 60 * 60 * 1000;
 
@@ -1219,8 +1331,212 @@
           checks,
           weeklyCampaigns: buildInitialWeeklyCampaigns(),
           schedule: buildInitialSchedule(),
-          lastSavedAt: Date.now(),
+          lastSavedAt: 0,
         };
+      }
+
+      /* =====================================================================
+         CROSS-DEVICE & CROSS-ACCOUNT SYNC ENGINE (URL HASH + CLOUD ENDPOINT)
+      ===================================================================== */
+      function encodeStateToHash(st) {
+        try {
+          // Compact payload so URL stays clean & fast across all devices
+          const compact = {
+            t: st.lastSavedAt || Date.now(),
+            i: st.income,
+            rc: st.reportClaims,
+            rl: (st.reportLogs || []).slice(0, 20),
+            su: st.sheetUrl || "",
+            ck: st.checks,
+            wk: st.weeklyCampaigns,
+            sc: st.schedule.map((r) => [
+              r.shiftValue,
+              r.slotTime,
+              r.affTopic,
+              r.affDone ? 1 : 0,
+              r.clipTopic,
+              r.clipDone ? 1 : 0,
+            ]),
+          };
+          const json = JSON.stringify(compact);
+          const b64 = btoa(unescape(encodeURIComponent(json)))
+            .replace(/\+/g, "-")
+            .replace(/\//g, "_")
+            .replace(/=+$/, "");
+          return b64;
+        } catch {
+          return "";
+        }
+      }
+
+      function decodeStateFromHash(hashStr) {
+        try {
+          if (!hashStr) return null;
+          let b64 = hashStr.replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4) b64 += "=";
+          const json = decodeURIComponent(escape(atob(b64)));
+          const c = JSON.parse(json);
+          if (!c || typeof c !== "object" || !c.i) return null;
+
+          const base = createInitialState();
+          base.lastSavedAt = Number(c.t || Date.now());
+          base.income = c.i || base.income;
+          base.reportClaims = c.rc || base.reportClaims;
+          base.reportLogs = Array.isArray(c.rl) ? c.rl : [];
+          base.sheetUrl = typeof c.su === "string" ? c.su : "";
+          base.checks = c.ck || base.checks;
+          base.weeklyCampaigns = c.wk || base.weeklyCampaigns;
+          if (Array.isArray(c.sc) && c.sc.length === base.schedule.length) {
+            c.sc.forEach((rowArr, idx) => {
+              if (Array.isArray(rowArr)) {
+                base.schedule[idx].shiftValue =
+                  rowArr[0] || base.schedule[idx].shiftValue;
+                base.schedule[idx].slotTime =
+                  rowArr[1] || base.schedule[idx].slotTime;
+                base.schedule[idx].affTopic =
+                  rowArr[2] ?? base.schedule[idx].affTopic;
+                base.schedule[idx].affDone = !!rowArr[3];
+                base.schedule[idx].clipTopic =
+                  rowArr[4] ?? base.schedule[idx].clipTopic;
+                base.schedule[idx].clipDone = !!rowArr[5];
+              }
+            });
+          }
+          return base;
+        } catch {
+          return null;
+        }
+      }
+
+      function normalizeLoadedState(parsed) {
+        if (!parsed || typeof parsed !== "object") return null;
+        if (!Array.isArray(parsed.schedule) || parsed.schedule.length !== 205)
+          return null;
+        if (!parsed.weeklyCampaigns)
+          parsed.weeklyCampaigns = buildInitialWeeklyCampaigns();
+        if (!parsed.reportClaims) {
+          parsed.reportClaims = {};
+          MONTHS.forEach((_, i) => {
+            parsed.reportClaims[i] = { claimed: 0, unclaimed: 0 };
+          });
+        }
+        if (!Array.isArray(parsed.reportLogs)) parsed.reportLogs = [];
+        if (typeof parsed.sheetUrl !== "string") parsed.sheetUrl = "";
+        if (!parsed.lastSavedAt) parsed.lastSavedAt = 0;
+        return parsed;
+      }
+
+      function getCloudEndpoint() {
+        const params = new URLSearchParams(window.location.search);
+        const fromQuery = params.get("sync");
+        if (fromQuery) {
+          localStorage.setItem(CLOUD_CFG_KEY, fromQuery.trim());
+          return fromQuery.trim();
+        }
+        return (localStorage.getItem(CLOUD_CFG_KEY) || "").trim();
+      }
+
+      function updateSyncBadge(mode, label) {
+        const badge = document.getElementById("syncStatusBadge");
+        if (!badge) return;
+        badge.textContent = label;
+        if (mode === "ok") {
+          badge.className =
+            "px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+        } else if (mode === "syncing") {
+          badge.className =
+            "px-2 py-0.5 rounded-full text-[10px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30";
+        } else {
+          badge.className =
+            "px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30";
+        }
+      }
+
+      function updateUrlHashSilently(st) {
+        try {
+          const encoded = encodeStateToHash(st);
+          if (encoded) {
+            const newHash = "#data=" + encoded;
+            if (window.location.hash !== newHash) {
+              history.replaceState(null, "", newHash);
+            }
+          }
+        } catch {}
+      }
+
+      function loadState() {
+        let localState = null;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) localState = normalizeLoadedState(JSON.parse(raw));
+        } catch {}
+
+        let hashState = null;
+        try {
+          const h = window.location.hash || "";
+          if (h.startsWith("#data=")) {
+            hashState = decodeStateFromHash(h.slice(6));
+          }
+        } catch {}
+
+        // Pick whichever has the newer saved timestamp so cross-device shared link NEVER resets to 0
+        if (hashState && localState) {
+          return Number(hashState.lastSavedAt || 0) >=
+            Number(localState.lastSavedAt || 0)
+            ? hashState
+            : localState;
+        }
+        if (hashState) return hashState;
+        if (localState) return localState;
+        return createInitialState();
+      }
+
+      async function pushStateToCloud(st) {
+        const endpoint = getCloudEndpoint();
+        if (!endpoint) return false;
+        try {
+          updateSyncBadge("syncing", "↻ Syncing...");
+          const res = await fetch(endpoint, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(st),
+          });
+          if (res.ok) {
+            updateSyncBadge("ok", "● Cloud Synced");
+            return true;
+          }
+        } catch {}
+        updateSyncBadge("warn", "● Local + URL Synced");
+        return false;
+      }
+
+      async function pullStateFromCloud(silent = true) {
+        const endpoint = getCloudEndpoint();
+        if (!endpoint) return false;
+        try {
+          updateSyncBadge("syncing", "↻ Checking Sync...");
+          const res = await fetch(endpoint, { cache: "no-store" });
+          if (!res.ok) return false;
+          const remoteRaw = await res.json();
+          const remoteState = normalizeLoadedState(remoteRaw);
+          if (
+            remoteState &&
+            Number(remoteState.lastSavedAt || 0) > Number(state.lastSavedAt || 0)
+          ) {
+            state = remoteState;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            updateUrlHashSilently(state);
+            renderAllViews();
+            if (!silent) {
+              notifyToast("Data terbaru dari perangkat lain berhasil dimuat!");
+            }
+          }
+          updateSyncBadge("ok", "● Cloud Synced");
+          return true;
+        } catch {
+          updateSyncBadge("warn", "● Local + URL Synced");
+          return false;
+        }
       }
 
       let undoStack = [];
@@ -1267,45 +1583,39 @@
         return "https://" + s;
       }
 
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return createInitialState();
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed.schedule) || parsed.schedule.length !== 205)
-            return createInitialState();
-          if (!parsed.weeklyCampaigns)
-            parsed.weeklyCampaigns = buildInitialWeeklyCampaigns();
-          if (!parsed.reportClaims) {
-            parsed.reportClaims = {};
-            MONTHS.forEach((_, i) => {
-              parsed.reportClaims[i] = { claimed: 0, unclaimed: 0 };
-            });
-          }
-          if (!Array.isArray(parsed.reportLogs)) parsed.reportLogs = [];
-          if (typeof parsed.sheetUrl !== "string") parsed.sheetUrl = "";
-          if (!parsed.lastSavedAt) parsed.lastSavedAt = Date.now();
-          return parsed;
-        } catch {
-          return createInitialState();
-        }
-      }
-
-      function persistAndMergeSheetLink(showToastMsg = false) {
+      async function persistAndMergeSheetLink(showToastMsg = false) {
         const urlInput = document.getElementById("repSheetUrlInput");
         if (urlInput && urlInput.value.trim() !== "") {
           state.sheetUrl = normalizeSheetUrl(urlInput.value);
         }
         state.lastSavedAt = Date.now();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateUrlHashSilently(state);
         renderReportingSpace();
+
+        const cloudOk = await pushStateToCloud(state);
+        if (!cloudOk) {
+          updateSyncBadge("ok", "● Saved (URL + Local)");
+        }
+
         if (showToastMsg) {
           notifyToast(
-            state.sheetUrl
-              ? "Data & Link Google Sheets tersimpan menyatu dengan page."
-              : "Perubahan tersimpan dengan mulus.",
+            cloudOk
+              ? "Tersimpan & otomatis terupdate di semua device/akun Google!"
+              : "Tersimpan! Gunakan Copy Sync Link jika membuka di perangkat baru tanpa Cloud URL.",
           );
         }
+      }
+
+      function buildShareableSyncUrl() {
+        updateUrlHashSilently(state);
+        const url = new URL(window.location.href);
+        const ep = getCloudEndpoint();
+        if (ep) {
+          url.searchParams.set("sync", ep);
+        }
+        url.hash = "data=" + encodeStateToHash(state);
+        return url.toString();
       }
 
       function formatRp(n) {
@@ -1322,7 +1632,7 @@
         setTimeout(() => {
           el.style.opacity = "0";
           setTimeout(() => el.remove(), 220);
-        }, 2300);
+        }, 2600);
       }
 
       function setupCanvas(canvas, hCss) {
@@ -1493,13 +1803,6 @@
       function getTotalClaimedAllMonths() {
         return MONTHS.reduce(
           (acc, _, i) => acc + Number(state.reportClaims[i]?.claimed || 0),
-          0,
-        );
-      }
-
-      function getTotalUnclaimedAllMonths() {
-        return MONTHS.reduce(
-          (acc, _, i) => acc + Number(state.reportClaims[i]?.unclaimed || 0),
           0,
         );
       }
@@ -2081,6 +2384,13 @@
         });
       }
 
+      function renderAllViews() {
+        renderDashboard();
+        renderChecklist();
+        renderSchedule();
+        renderReportingSpace();
+      }
+
       function exportCsv() {
         const hdrs = [
           "Tanggal",
@@ -2138,6 +2448,7 @@
       document.querySelectorAll(".tab-trigger").forEach((btn) => {
         btn.addEventListener("click", () => {
           checkAndExpireUndo(true);
+          pullStateFromCloud(true);
           const t = btn.dataset.tab;
           document
             .querySelectorAll(".tab-trigger")
@@ -2222,6 +2533,57 @@
       document
         .getElementById("btnSaveManual")
         .addEventListener("click", () => persistAndMergeSheetLink(true));
+
+      document
+        .getElementById("btnCopyShareLink")
+        .addEventListener("click", async () => {
+          await persistAndMergeSheetLink(false);
+          const shareUrl = buildShareableSyncUrl();
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            notifyToast(
+              "Sync Link berhasil disalin! Buka link ini di Device B / akun Google lain, data otomatis terupdate.",
+            );
+          } catch {
+            prompt("Salin link sinkronisasi berikut:", shareUrl);
+          }
+        });
+
+      const syncModal = document.getElementById("syncModal");
+      document
+        .getElementById("btnOpenSyncModal")
+        .addEventListener("click", () => {
+          document.getElementById("cloudEndpointInput").value =
+            getCloudEndpoint();
+          document.getElementById("syncLastInfo").textContent =
+            state.lastSavedAt
+              ? `Terakhir Save: ${new Date(state.lastSavedAt).toLocaleString("id-ID")}`
+              : "Belum ada save baru";
+          syncModal.classList.remove("hidden");
+          syncModal.classList.add("flex");
+        });
+      document
+        .getElementById("btnCloseSyncModal")
+        .addEventListener("click", () => {
+          syncModal.classList.add("hidden");
+          syncModal.classList.remove("flex");
+        });
+      document
+        .getElementById("btnSaveCloudConfig")
+        .addEventListener("click", async () => {
+          const val = document
+            .getElementById("cloudEndpointInput")
+            .value.trim();
+          if (val) {
+            localStorage.setItem(CLOUD_CFG_KEY, val);
+          } else {
+            localStorage.removeItem(CLOUD_CFG_KEY);
+          }
+          await persistAndMergeSheetLink(true);
+          syncModal.classList.add("hidden");
+          syncModal.classList.remove("flex");
+        });
+
       document.getElementById("btnUndo").addEventListener("click", () => {
         checkAndExpireUndo(true);
         if (!undoStack.length) return;
@@ -2229,11 +2591,10 @@
         state = undoStack.pop();
         state.lastSavedAt = prevSavedTs;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateUrlHashSilently(state);
+        pushStateToCloud(state);
         updateUndoButton();
-        renderDashboard();
-        renderChecklist();
-        renderSchedule();
-        renderReportingSpace();
+        renderAllViews();
         notifyToast("Perubahan terakhir dibatalkan (Undo).");
       });
 
@@ -2283,10 +2644,7 @@
           pushUndoSnapshot();
           state = createInitialState();
           persistAndMergeSheetLink(false);
-          renderDashboard();
-          renderChecklist();
-          renderSchedule();
-          renderReportingSpace();
+          renderAllViews();
           modal.classList.add("hidden");
           modal.classList.remove("flex");
           notifyToast("Data direset ke awal.");
@@ -2309,17 +2667,34 @@
         }
       });
 
-      window.addEventListener("DOMContentLoaded", () => {
+      window.addEventListener("hashchange", () => {
+        const reloaded = loadState();
+        if (
+          Number(reloaded.lastSavedAt || 0) > Number(state.lastSavedAt || 0)
+        ) {
+          state = reloaded;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAllViews();
+          notifyToast("Data diperbarui dari link yang dibuka.");
+        }
+      });
+
+      window.addEventListener("DOMContentLoaded", async () => {
         populateFilterDropdowns();
         checkAndExpireUndo(false);
-        renderDashboard();
-        renderChecklist();
-        renderSchedule();
-        renderReportingSpace();
+        if (state.lastSavedAt > 0) {
+          updateUrlHashSilently(state);
+        }
+        renderAllViews();
         updateUndoButton();
+        await pullStateFromCloud(false);
+
         setInterval(() => {
           checkAndExpireUndo(true);
         }, 30000);
+        setInterval(() => {
+          pullStateFromCloud(true);
+        }, 20000);
       });
     </script>
   </body>
