@@ -98,65 +98,6 @@
       class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 max-w-sm w-auto sm:w-full pointer-events-none"
     ></div>
 
-    <!-- MODAL CLOUD SYNC SETTINGS -->
-    <div
-      id="syncModal"
-      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-    >
-      <div
-        class="panel-card max-w-lg w-full rounded-2xl p-5 sm:p-6 border border-teal-500/35 space-y-4"
-      >
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h3 class="text-base font-bold text-white">
-              ☁️ Pengaturan Auto-Sync Lintas Perangkat &amp; Akun Google
-            </h3>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
-              Agar perubahan di Device A otomatis terupdate di Device B secara real-time tanpa perlu kirim ulang link, tempel URL
-              <span class="text-teal-300 font-mono">Firebase Realtime DB (.json)</span> atau
-              <span class="text-cyan-300 font-mono">Google Apps Script Web App</span>.
-              Jika dikosongkan, tombol <b>Save</b> &amp; <b>Copy Sync Link</b> tetap membawa seluruh data melalui URL otomatis.
-            </p>
-          </div>
-        </div>
-
-        <div class="space-y-3">
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-300 mb-1">
-              Cloud Endpoint URL (Opsional — untuk Real-Time Auto Sync semua device)
-            </label>
-            <input
-              id="cloudEndpointInput"
-              type="url"
-              placeholder="https://nama-project-default-rtdb.firebaseio.com/ummam_goals.json"
-              class="w-full px-3 py-2 rounded-xl bg-[#070b12] border border-teal-500/35 font-mono text-xs text-teal-200 placeholder-slate-500 outline-none"
-            />
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <span id="syncLastInfo" class="text-[11px] font-mono text-slate-400">
-              Status: Tersimpan Lokal + URL Sync
-            </span>
-            <div class="flex items-center gap-2">
-              <button
-                id="btnCloseSyncModal"
-                type="button"
-                class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer"
-              >
-                Tutup
-              </button>
-              <button
-                id="btnSaveCloudConfig"
-                type="button"
-                class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-500 hover:bg-teal-400 text-slate-950 transition cursor-pointer"
-              >
-                Simpan &amp; Sync Sekarang
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- MODAL RESET -->
     <div
       id="resetModal"
@@ -204,7 +145,7 @@
       <div
         class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-4"
       >
-        <!-- POJOK KIRI ATAS: MINI LOGO EMBLEM (RESPONSIF PC, LAPTOP, TABLET, HP) -->
+        <!-- POJOK KIRI ATAS: MINI LOGO EMBLEM -->
         <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div
             class="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-[#0a111e] border border-teal-400/50 shadow-[0_0_14px_rgba(45,212,191,0.22)] flex items-center justify-center shrink-0 overflow-hidden"
@@ -217,24 +158,19 @@
               xmlns="http://www.w3.org/2000/svg"
               aria-label="Logo Goals"
             >
-              <!-- Lengkungan Emas Bawah -->
               <path
                 d="M11 50 C20 40, 31 36, 42 37 C32 39, 22 44, 11 50 Z"
                 fill="#f5b916"
               />
-              <!-- Kepala Figur Putih -->
               <circle cx="31" cy="20.5" r="4.3" fill="#ffffff" />
-              <!-- Tubuh Melompat Meraih Bintang -->
               <path
                 d="M18.5 42.5 C23.5 34.5, 26.8 29.2, 24.8 27.2 C22.8 26, 19 29, 16.8 31.2 C19.8 26, 25 23.8, 30.2 24.8 C35.5 24.8, 40.5 20.8, 45.8 15.5 C41.5 23, 36.2 29, 30.2 33.2 L23.8 41.5 Z"
                 fill="#ffffff"
               />
-              <!-- Puncak Gunung Putih -->
               <path
                 d="M28 42.5 L38.2 30 L44.2 37.2 L49.2 33 L54.5 42.5 L49.4 42.5 L45.2 37.2 L41.2 41.2 L37.2 36.2 L31.2 42.5 Z"
                 fill="#ffffff"
               />
-              <!-- Bintang Emas 4 Sudut -->
               <path
                 d="M50.5 7.5 L52.4 12.8 L57.8 14.7 L52.4 16.6 L50.5 22 L48.6 16.6 L43.2 14.7 L48.6 12.8 Z"
                 fill="#f5b916"
@@ -253,13 +189,6 @@
                 class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30"
               >
                 8 Des 2026 – 30 Jun 2027
-              </span>
-              <span
-                id="syncStatusBadge"
-                class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                title="Status sinkronisasi data lintas perangkat"
-              >
-                ● Synced
               </span>
             </div>
             <p
@@ -281,16 +210,9 @@
           <button
             id="btnCopyShareLink"
             class="px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 flex items-center gap-1.5 transition cursor-pointer"
-            title="Salin link dengan data terbaru untuk dibuka di perangkat/akun lain"
+            title="Salin link ringkas berisi data tersimpan untuk dibuka di perangkat/akun lain"
           >
-            <span>🔗</span> Copy Sync Link
-          </button>
-          <button
-            id="btnOpenSyncModal"
-            class="px-3 py-2 rounded-xl text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 flex items-center gap-1.5 transition cursor-pointer"
-            title="Atur Auto-Sync Cloud antar perangkat secara real-time"
-          >
-            <span>☁️</span> Cloud Sync
+            <span>🔗</span> Copy Link
           </button>
           <button
             id="btnUndo"
@@ -416,8 +338,8 @@
                 Input &amp; Rekap Income Bulanan (Des 2026 – Jun 2027)
               </h2>
               <p class="text-xs text-slate-400 mt-0.5">
-                Isi nominal Affiliate dan Clipping Lokal per bulan; klik Save
-                untuk memperbarui penyimpanan &amp; sinkronisasi lintas perangkat.
+                Isi nominal Affiliate dan Clipping Lokal per bulan; klik Save lalu
+                Copy Link jika ingin membuka di perangkat lain.
               </p>
             </div>
             <button
@@ -820,7 +742,7 @@
 
           <div
             id="repMergedSheetBanner"
-            class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+            class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-2.5 flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
           >
             <div class="min-w-0">
               <span class="font-semibold text-emerald-300"
@@ -1008,8 +930,7 @@
     </main>
 
     <script>
-      const STORAGE_KEY = "ahmad_wahyu_ummams_goals_planner_v11";
-      const CLOUD_CFG_KEY = "ahmad_wahyu_ummams_cloud_endpoint_v1";
+      const STORAGE_KEY = "ahmad_wahyu_ummams_goals_planner_v12";
       const MONTHLY_TARGET = 2000000;
       const UNDO_EXPIRY_MS = 24 * 60 * 60 * 1000;
 
@@ -1336,76 +1257,200 @@
       }
 
       /* =====================================================================
-         CROSS-DEVICE & CROSS-ACCOUNT SYNC ENGINE (URL HASH + CLOUD ENDPOINT)
+         COMPACT SPARSE LINK CODEC (#s=...) + FULL LOCAL PERSISTENCE
+         - Hanya menyimpan field non-default (ringkas/singkat)
+         - Menulis langsung ke localStorage saat dibuka di device/akun baru
       ===================================================================== */
-      function encodeStateToHash(st) {
-        try {
-          // Compact payload so URL stays clean & fast across all devices
-          const compact = {
-            t: st.lastSavedAt || Date.now(),
-            i: st.income,
-            rc: st.reportClaims,
-            rl: (st.reportLogs || []).slice(0, 20),
-            su: st.sheetUrl || "",
-            ck: st.checks,
-            wk: st.weeklyCampaigns,
-            sc: st.schedule.map((r) => [
-              r.shiftValue,
-              r.slotTime,
-              r.affTopic,
-              r.affDone ? 1 : 0,
-              r.clipTopic,
-              r.clipDone ? 1 : 0,
-            ]),
-          };
-          const json = JSON.stringify(compact);
-          const b64 = btoa(unescape(encodeURIComponent(json)))
-            .replace(/\+/g, "-")
-            .replace(/\//g, "_")
-            .replace(/=+$/, "");
-          return b64;
-        } catch {
-          return "";
+      function bytesToB64Url(uint8Arr) {
+        let bin = "";
+        for (let i = 0; i < uint8Arr.length; i++) {
+          bin += String.fromCharCode(uint8Arr[i]);
         }
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
       }
 
-      function decodeStateFromHash(hashStr) {
-        try {
-          if (!hashStr) return null;
-          let b64 = hashStr.replace(/-/g, "+").replace(/_/g, "/");
-          while (b64.length % 4) b64 += "=";
-          const json = decodeURIComponent(escape(atob(b64)));
-          const c = JSON.parse(json);
-          if (!c || typeof c !== "object" || !c.i) return null;
+      function b64UrlToBytes(b64u) {
+        let b64 = b64u.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      }
 
-          const base = createInitialState();
-          base.lastSavedAt = Number(c.t || Date.now());
-          base.income = c.i || base.income;
-          base.reportClaims = c.rc || base.reportClaims;
-          base.reportLogs = Array.isArray(c.rl) ? c.rl : [];
-          base.sheetUrl = typeof c.su === "string" ? c.su : "";
-          base.checks = c.ck || base.checks;
-          base.weeklyCampaigns = c.wk || base.weeklyCampaigns;
-          if (Array.isArray(c.sc) && c.sc.length === base.schedule.length) {
-            c.sc.forEach((rowArr, idx) => {
-              if (Array.isArray(rowArr)) {
-                base.schedule[idx].shiftValue =
-                  rowArr[0] || base.schedule[idx].shiftValue;
-                base.schedule[idx].slotTime =
-                  rowArr[1] || base.schedule[idx].slotTime;
-                base.schedule[idx].affTopic =
-                  rowArr[2] ?? base.schedule[idx].affTopic;
-                base.schedule[idx].affDone = !!rowArr[3];
-                base.schedule[idx].clipTopic =
-                  rowArr[4] ?? base.schedule[idx].clipTopic;
-                base.schedule[idx].clipDone = !!rowArr[5];
-              }
-            });
-          }
-          return base;
-        } catch {
-          return null;
+      function buildSparsePayload(st) {
+        const p = { t: Number(st.lastSavedAt || Date.now()) };
+        const inc = {};
+        Object.keys(st.income || {}).forEach((k) => {
+          const a = Number(st.income[k]?.affiliate || 0);
+          const c = Number(st.income[k]?.clipping || 0);
+          if (a || c) inc[k] = [a, c];
+        });
+        if (Object.keys(inc).length) p.i = inc;
+
+        const rc = {};
+        Object.keys(st.reportClaims || {}).forEach((k) => {
+          const cl = Number(st.reportClaims[k]?.claimed || 0);
+          const un = Number(st.reportClaims[k]?.unclaimed || 0);
+          if (cl || un) rc[k] = [cl, un];
+        });
+        if (Object.keys(rc).length) p.rc = rc;
+
+        if (Array.isArray(st.reportLogs) && st.reportLogs.length) {
+          p.rl = st.reportLogs.slice(0, 8).map((x) => [
+            x.monthName,
+            x.status === "claimed" ? 1 : 0,
+            Number(x.amount || 0),
+            x.note || "",
+          ]);
         }
+        if (st.sheetUrl) p.su = st.sheetUrl;
+
+        const ck = Object.keys(st.checks || {}).filter((k) => !!st.checks[k]);
+        if (ck.length) p.ck = ck;
+
+        const defWeeks = buildInitialWeeklyCampaigns();
+        const wk = {};
+        Object.keys(st.weeklyCampaigns || {}).forEach((w) => {
+          const cur = st.weeklyCampaigns[w];
+          const def = defWeeks[w];
+          if (
+            cur &&
+            def &&
+            (cur.clipperCampaign !== def.clipperCampaign ||
+              cur.affiliateType !== def.affiliateType ||
+              cur.linkUrl !== def.linkUrl)
+          ) {
+            wk[w] = [cur.clipperCampaign, cur.affiliateType, cur.linkUrl];
+          }
+        });
+        if (Object.keys(wk).length) p.wk = wk;
+
+        const defSched = buildInitialSchedule();
+        const sc = [];
+        (st.schedule || []).forEach((r, idx) => {
+          const d = defSched[idx];
+          const doneCode = (r.affDone ? 1 : 0) | (r.clipDone ? 2 : 0);
+          const shDiff = d && r.shiftValue !== d.shiftValue ? r.shiftValue : "";
+          const slDiff = d && r.slotTime !== d.slotTime ? r.slotTime : "";
+          const atDiff = d && r.affTopic !== d.affTopic ? r.affTopic : "";
+          const ctDiff = d && r.clipTopic !== d.clipTopic ? r.clipTopic : "";
+          if (doneCode || shDiff || slDiff || atDiff || ctDiff) {
+            sc.push([idx, doneCode, shDiff, slDiff, atDiff, ctDiff]);
+          }
+        });
+        if (sc.length) p.sc = sc;
+        return p;
+      }
+
+      function hydrateFromSparsePayload(p) {
+        const base = createInitialState();
+        if (!p || typeof p !== "object") return null;
+        base.lastSavedAt = Number(p.t || Date.now());
+
+        if (p.i && typeof p.i === "object") {
+          Object.keys(p.i).forEach((k) => {
+            const arr = p.i[k];
+            if (Array.isArray(arr) && base.income[k]) {
+              base.income[k] = {
+                affiliate: Number(arr[0] || 0),
+                clipping: Number(arr[1] || 0),
+              };
+            }
+          });
+        }
+        if (p.rc && typeof p.rc === "object") {
+          Object.keys(p.rc).forEach((k) => {
+            const arr = p.rc[k];
+            if (Array.isArray(arr) && base.reportClaims[k]) {
+              base.reportClaims[k] = {
+                claimed: Number(arr[0] || 0),
+                unclaimed: Number(arr[1] || 0),
+              };
+            }
+          });
+        }
+        if (Array.isArray(p.rl)) {
+          base.reportLogs = p.rl.map((arr) => ({
+            monthName: arr[0] || "",
+            status: arr[1] ? "claimed" : "unclaimed",
+            amount: Number(arr[2] || 0),
+            note: arr[3] || "",
+          }));
+        }
+        if (typeof p.su === "string") base.sheetUrl = p.su;
+        if (Array.isArray(p.ck)) {
+          p.ck.forEach((id) => {
+            base.checks[id] = true;
+          });
+        }
+        if (p.wk && typeof p.wk === "object") {
+          Object.keys(p.wk).forEach((w) => {
+            const arr = p.wk[w];
+            if (Array.isArray(arr) && base.weeklyCampaigns[w]) {
+              base.weeklyCampaigns[w].clipperCampaign =
+                arr[0] ?? base.weeklyCampaigns[w].clipperCampaign;
+              base.weeklyCampaigns[w].affiliateType =
+                arr[1] ?? base.weeklyCampaigns[w].affiliateType;
+              base.weeklyCampaigns[w].linkUrl =
+                arr[2] ?? base.weeklyCampaigns[w].linkUrl;
+            }
+          });
+        }
+        if (Array.isArray(p.sc)) {
+          p.sc.forEach((item) => {
+            if (!Array.isArray(item)) return;
+            const idx = Number(item[0]);
+            const row = base.schedule[idx];
+            if (!row) return;
+            const doneCode = Number(item[1] || 0);
+            row.affDone = !!(doneCode & 1);
+            row.clipDone = !!(doneCode & 2);
+            if (item[2]) row.shiftValue = item[2];
+            if (item[3]) row.slotTime = item[3];
+            if (item[4]) row.affTopic = item[4];
+            if (item[5]) row.clipTopic = item[5];
+          });
+        }
+        return base;
+      }
+
+      async function encodeCompactToken(st) {
+        const jsonStr = JSON.stringify(buildSparsePayload(st));
+        const rawBytes = new TextEncoder().encode(jsonStr);
+        if (typeof CompressionStream !== "undefined") {
+          try {
+            const cs = new CompressionStream("deflate");
+            const writer = cs.writable.getWriter();
+            writer.write(rawBytes);
+            writer.close();
+            const compBuf = await new Response(cs.readable).arrayBuffer();
+            return "z1." + bytesToB64Url(new Uint8Array(compBuf));
+          } catch {}
+        }
+        return "r1." + bytesToB64Url(rawBytes);
+      }
+
+      async function decodeCompactToken(token) {
+        if (!token || typeof token !== "string") return null;
+        try {
+          if (token.startsWith("z1.") && typeof DecompressionStream !== "undefined") {
+            const compBytes = b64UrlToBytes(token.slice(3));
+            const ds = new DecompressionStream("deflate");
+            const writer = ds.writable.getWriter();
+            writer.write(compBytes);
+            writer.close();
+            const rawBuf = await new Response(ds.readable).arrayBuffer();
+            const jsonStr = new TextDecoder().decode(rawBuf);
+            return hydrateFromSparsePayload(JSON.parse(jsonStr));
+          }
+          if (token.startsWith("r1.")) {
+            const rawBytes = b64UrlToBytes(token.slice(3));
+            const jsonStr = new TextDecoder().decode(rawBytes);
+            return hydrateFromSparsePayload(JSON.parse(jsonStr));
+          }
+        } catch {}
+        return null;
       }
 
       function normalizeLoadedState(parsed) {
@@ -1426,121 +1471,22 @@
         return parsed;
       }
 
-      function getCloudEndpoint() {
-        const params = new URLSearchParams(window.location.search);
-        const fromQuery = params.get("sync");
-        if (fromQuery) {
-          localStorage.setItem(CLOUD_CFG_KEY, fromQuery.trim());
-          return fromQuery.trim();
-        }
-        return (localStorage.getItem(CLOUD_CFG_KEY) || "").trim();
-      }
-
-      function updateSyncBadge(mode, label) {
-        const badge = document.getElementById("syncStatusBadge");
-        if (!badge) return;
-        badge.textContent = label;
-        if (mode === "ok") {
-          badge.className =
-            "px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
-        } else if (mode === "syncing") {
-          badge.className =
-            "px-2 py-0.5 rounded-full text-[10px] font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30";
-        } else {
-          badge.className =
-            "px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30";
-        }
-      }
-
-      function updateUrlHashSilently(st) {
-        try {
-          const encoded = encodeStateToHash(st);
-          if (encoded) {
-            const newHash = "#data=" + encoded;
-            if (window.location.hash !== newHash) {
-              history.replaceState(null, "", newHash);
-            }
-          }
-        } catch {}
-      }
-
-      function loadState() {
-        let localState = null;
+      function readLocalState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) localState = normalizeLoadedState(JSON.parse(raw));
+          if (raw) return normalizeLoadedState(JSON.parse(raw));
         } catch {}
-
-        let hashState = null;
-        try {
-          const h = window.location.hash || "";
-          if (h.startsWith("#data=")) {
-            hashState = decodeStateFromHash(h.slice(6));
-          }
-        } catch {}
-
-        // Pick whichever has the newer saved timestamp so cross-device shared link NEVER resets to 0
-        if (hashState && localState) {
-          return Number(hashState.lastSavedAt || 0) >=
-            Number(localState.lastSavedAt || 0)
-            ? hashState
-            : localState;
-        }
-        if (hashState) return hashState;
-        if (localState) return localState;
-        return createInitialState();
+        return null;
       }
 
-      async function pushStateToCloud(st) {
-        const endpoint = getCloudEndpoint();
-        if (!endpoint) return false;
+      function writeLocalState(st) {
         try {
-          updateSyncBadge("syncing", "↻ Syncing...");
-          const res = await fetch(endpoint, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(st),
-          });
-          if (res.ok) {
-            updateSyncBadge("ok", "● Cloud Synced");
-            return true;
-          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
         } catch {}
-        updateSyncBadge("warn", "● Local + URL Synced");
-        return false;
-      }
-
-      async function pullStateFromCloud(silent = true) {
-        const endpoint = getCloudEndpoint();
-        if (!endpoint) return false;
-        try {
-          updateSyncBadge("syncing", "↻ Checking Sync...");
-          const res = await fetch(endpoint, { cache: "no-store" });
-          if (!res.ok) return false;
-          const remoteRaw = await res.json();
-          const remoteState = normalizeLoadedState(remoteRaw);
-          if (
-            remoteState &&
-            Number(remoteState.lastSavedAt || 0) > Number(state.lastSavedAt || 0)
-          ) {
-            state = remoteState;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            updateUrlHashSilently(state);
-            renderAllViews();
-            if (!silent) {
-              notifyToast("Data terbaru dari perangkat lain berhasil dimuat!");
-            }
-          }
-          updateSyncBadge("ok", "● Cloud Synced");
-          return true;
-        } catch {
-          updateSyncBadge("warn", "● Local + URL Synced");
-          return false;
-        }
       }
 
       let undoStack = [];
-      let state = loadState();
+      let state = readLocalState() || createInitialState();
 
       function cloneState(obj) {
         return JSON.parse(JSON.stringify(obj));
@@ -1583,39 +1529,40 @@
         return "https://" + s;
       }
 
-      async function persistAndMergeSheetLink(showToastMsg = false) {
+      async function syncHashFromState(st) {
+        try {
+          const token = await encodeCompactToken(st);
+          if (token) {
+            const targetHash = "#s=" + token;
+            if (window.location.hash !== targetHash) {
+              history.replaceState(null, "", targetHash);
+            }
+          }
+          return token;
+        } catch {
+          return "";
+        }
+      }
+
+      function persistAndMergeSheetLink(showToastMsg = false) {
         const urlInput = document.getElementById("repSheetUrlInput");
         if (urlInput && urlInput.value.trim() !== "") {
           state.sheetUrl = normalizeSheetUrl(urlInput.value);
         }
         state.lastSavedAt = Date.now();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        updateUrlHashSilently(state);
+        writeLocalState(state);
+        syncHashFromState(state);
         renderReportingSpace();
-
-        const cloudOk = await pushStateToCloud(state);
-        if (!cloudOk) {
-          updateSyncBadge("ok", "● Saved (URL + Local)");
-        }
-
-        if (showToastMsg) {
+        if (showToastMsg)
           notifyToast(
-            cloudOk
-              ? "Tersimpan & otomatis terupdate di semua device/akun Google!"
-              : "Tersimpan! Gunakan Copy Sync Link jika membuka di perangkat baru tanpa Cloud URL.",
+            "Tersimpan! Klik Copy Link untuk membuka data yang sama di perangkat lain.",
           );
-        }
       }
 
-      function buildShareableSyncUrl() {
-        updateUrlHashSilently(state);
-        const url = new URL(window.location.href);
-        const ep = getCloudEndpoint();
-        if (ep) {
-          url.searchParams.set("sync", ep);
-        }
-        url.hash = "data=" + encodeStateToHash(state);
-        return url.toString();
+      async function buildShortShareLink() {
+        const token = await encodeCompactToken(state);
+        const baseHref = window.location.href.split("#")[0];
+        return token ? `${baseHref}#s=${token}` : window.location.href;
       }
 
       function formatRp(n) {
@@ -2445,10 +2392,29 @@
         notifyToast("CSV berhasil diunduh.");
       }
 
+      async function applyHashTokenIfPresent(showNotice = false) {
+        const h = window.location.hash || "";
+        if (!h.startsWith("#s=")) return false;
+        const decoded = await decodeCompactToken(h.slice(3));
+        const valid = normalizeLoadedState(decoded);
+        if (!valid) return false;
+
+        const local = readLocalState();
+        if (!local || Number(valid.lastSavedAt || 0) >= Number(local.lastSavedAt || 0)) {
+          state = valid;
+          writeLocalState(state);
+          renderAllViews();
+          if (showNotice) {
+            notifyToast("Data dari link berhasil dimuat & tersimpan di perangkat ini.");
+          }
+          return true;
+        }
+        return false;
+      }
+
       document.querySelectorAll(".tab-trigger").forEach((btn) => {
         btn.addEventListener("click", () => {
           checkAndExpireUndo(true);
-          pullStateFromCloud(true);
           const t = btn.dataset.tab;
           document
             .querySelectorAll(".tab-trigger")
@@ -2537,51 +2503,18 @@
       document
         .getElementById("btnCopyShareLink")
         .addEventListener("click", async () => {
-          await persistAndMergeSheetLink(false);
-          const shareUrl = buildShareableSyncUrl();
+          state.lastSavedAt = Date.now();
+          writeLocalState(state);
+          const shareUrl = await buildShortShareLink();
+          history.replaceState(null, "", "#s=" + shareUrl.split("#s=")[1]);
           try {
             await navigator.clipboard.writeText(shareUrl);
             notifyToast(
-              "Sync Link berhasil disalin! Buka link ini di Device B / akun Google lain, data otomatis terupdate.",
+              "Link ringkas berhasil disalin! Buka di perangkat/akun lain agar data langsung muncul.",
             );
           } catch {
-            prompt("Salin link sinkronisasi berikut:", shareUrl);
+            prompt("Salin link berikut:", shareUrl);
           }
-        });
-
-      const syncModal = document.getElementById("syncModal");
-      document
-        .getElementById("btnOpenSyncModal")
-        .addEventListener("click", () => {
-          document.getElementById("cloudEndpointInput").value =
-            getCloudEndpoint();
-          document.getElementById("syncLastInfo").textContent =
-            state.lastSavedAt
-              ? `Terakhir Save: ${new Date(state.lastSavedAt).toLocaleString("id-ID")}`
-              : "Belum ada save baru";
-          syncModal.classList.remove("hidden");
-          syncModal.classList.add("flex");
-        });
-      document
-        .getElementById("btnCloseSyncModal")
-        .addEventListener("click", () => {
-          syncModal.classList.add("hidden");
-          syncModal.classList.remove("flex");
-        });
-      document
-        .getElementById("btnSaveCloudConfig")
-        .addEventListener("click", async () => {
-          const val = document
-            .getElementById("cloudEndpointInput")
-            .value.trim();
-          if (val) {
-            localStorage.setItem(CLOUD_CFG_KEY, val);
-          } else {
-            localStorage.removeItem(CLOUD_CFG_KEY);
-          }
-          await persistAndMergeSheetLink(true);
-          syncModal.classList.add("hidden");
-          syncModal.classList.remove("flex");
         });
 
       document.getElementById("btnUndo").addEventListener("click", () => {
@@ -2590,9 +2523,8 @@
         const prevSavedTs = state.lastSavedAt;
         state = undoStack.pop();
         state.lastSavedAt = prevSavedTs;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        updateUrlHashSilently(state);
-        pushStateToCloud(state);
+        writeLocalState(state);
+        syncHashFromState(state);
         updateUndoButton();
         renderAllViews();
         notifyToast("Perubahan terakhir dibatalkan (Undo).");
@@ -2668,33 +2600,19 @@
       });
 
       window.addEventListener("hashchange", () => {
-        const reloaded = loadState();
-        if (
-          Number(reloaded.lastSavedAt || 0) > Number(state.lastSavedAt || 0)
-        ) {
-          state = reloaded;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          renderAllViews();
-          notifyToast("Data diperbarui dari link yang dibuka.");
-        }
+        applyHashTokenIfPresent(true);
       });
 
       window.addEventListener("DOMContentLoaded", async () => {
         populateFilterDropdowns();
         checkAndExpireUndo(false);
-        if (state.lastSavedAt > 0) {
-          updateUrlHashSilently(state);
-        }
         renderAllViews();
         updateUndoButton();
-        await pullStateFromCloud(false);
+        await applyHashTokenIfPresent(false);
 
         setInterval(() => {
           checkAndExpireUndo(true);
         }, 30000);
-        setInterval(() => {
-          pullStateFromCloud(true);
-        }, 20000);
       });
     </script>
   </body>
