@@ -1,0 +1,2326 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ahmad Wahyu Ummams' Goals — Content &amp; Affiliate Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html {
+        font-size: clamp(13px, 0.88vw + 8px, 16px);
+      }
+      body {
+        background-color: #070b12;
+        color: #f1f5f9;
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+      .panel-card {
+        background: linear-gradient(
+          155deg,
+          rgba(14, 21, 34, 0.96),
+          rgba(9, 14, 24, 0.99)
+        );
+        border: 1px solid rgba(45, 212, 191, 0.16);
+        box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.85);
+        transition:
+          transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+      .panel-card:hover {
+        border-color: rgba(45, 212, 191, 0.32);
+        box-shadow: 0 18px 38px -14px rgba(20, 184, 166, 0.14);
+      }
+      .nav-btn-active {
+        background: linear-gradient(
+          90deg,
+          rgba(20, 184, 166, 0.22),
+          rgba(6, 182, 212, 0.2)
+        );
+        border-color: rgba(45, 212, 191, 0.6) !important;
+        color: #5eead4 !important;
+        box-shadow: 0 0 20px -4px rgba(45, 212, 191, 0.35);
+      }
+      .smooth-strike {
+        transition:
+          color 0.22s ease,
+          opacity 0.22s ease;
+      }
+      canvas {
+        display: block;
+        max-width: 100%;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-[#070b12] text-slate-100 antialiased">
+    <div
+      id="toastWrap"
+      class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 max-w-sm w-auto sm:w-full pointer-events-none"
+    ></div>
+
+    <div
+      id="resetModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    >
+      <div
+        class="panel-card max-w-md w-full rounded-2xl p-5 sm:p-6 border border-amber-500/35"
+      >
+        <div class="flex items-start gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 shrink-0 font-bold"
+          >
+            !
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-white">
+              Reset Semua Data Planner?
+            </h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              Income, checklist bulanan, campaign mingguan, reporting space, dan
+              jadwal 205 hari akan dikembalikan ke nilai awal.
+            </p>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 mt-6">
+          <button
+            id="btnCancelReset"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            id="btnConfirmReset"
+            class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition cursor-pointer"
+          >
+            Ya, Reset
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <header
+      class="sticky top-0 z-40 bg-[#070b12]/90 backdrop-blur-md border-b border-teal-500/15"
+    >
+      <div
+        class="max-w-7xl mx-auto px-3 sm:px-6 py-3.5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4"
+      >
+        <div class="flex items-center gap-3 min-w-0">
+          <div
+            class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-teal-500/25 via-cyan-500/20 to-amber-500/20 border border-teal-400/40 flex items-center justify-center shrink-0"
+          >
+            <svg
+              class="w-5 h-5 sm:w-6 sm:h-6 text-teal-300"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+              <path d="M8 14h3v3H8zM13 14h3" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1
+                class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate"
+              >
+                Ahmad Wahyu Ummams' Goals
+              </h1>
+              <span
+                class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30"
+              >
+                8 Des 2026 – 30 Jun 2027
+              </span>
+            </div>
+            <p
+              class="text-xs text-slate-400 mt-0.5 line-clamp-2 sm:line-clamp-1"
+            >
+              205 Hari • 199 Hari Making Content • 1 Minggu = 1 Campaign Clipper
+              &amp; Affiliate Type
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button
+            id="btnSaveManual"
+            class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <span>💾</span> Save
+          </button>
+          <button
+            id="btnUndo"
+            disabled
+            class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-500 border border-white/10 flex items-center gap-1.5 transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+            title="Undo otomatis reset ke 0 setelah 1x24 jam sejak Save"
+          >
+            <span>↩</span> Undo (<span id="undoCount">0</span>)
+          </button>
+          <button
+            id="btnExportCsv"
+            class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/35 flex items-center gap-1.5 transition cursor-pointer"
+          >
+            Export CSV
+          </button>
+          <button
+            id="btnOpenReset"
+            class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 transition cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 pb-3 overflow-x-auto">
+        <div class="flex items-center gap-2 min-w-max">
+          <button
+            data-tab="dashboard"
+            class="tab-trigger nav-btn-active px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 transition cursor-pointer"
+          >
+            📊 Dashboard &amp; Grafik Income
+          </button>
+          <button
+            data-tab="checklist"
+            class="tab-trigger px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
+          >
+            🎯 Checklist Target &amp; Pencapaian
+          </button>
+          <button
+            data-tab="schedule"
+            class="tab-trigger px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
+          >
+            🗓️ Jadwal Harian (205 Hari)
+          </button>
+          <button
+            data-tab="reporting"
+            class="tab-trigger px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
+          >
+            📡 Reporting Space
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main
+      class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 sm:space-y-6"
+    >
+      <!-- TAB 1: DASHBOARD -->
+      <section id="panel-dashboard" class="tab-content space-y-5 sm:space-y-6">
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"
+        >
+          <div class="panel-card rounded-2xl p-4 border-l-4 border-l-teal-400">
+            <span class="text-xs text-slate-400"
+              >Periode &amp; Hari Efektif</span
+            >
+            <p
+              class="text-base sm:text-lg font-extrabold font-mono text-white mt-1.5"
+            >
+              199 Hari Making Content
+            </p>
+            <p class="text-[11px] text-slate-400 mt-1">
+              8–13 Des 2026 (Riset) • 14 Des 26–30 Jun 27
+            </p>
+          </div>
+          <div class="panel-card rounded-2xl p-4 border-l-4 border-l-cyan-400">
+            <span class="text-xs text-slate-400">Total Income Tercatat</span>
+            <p
+              id="kpiTotalIncome"
+              class="text-lg sm:text-xl font-extrabold font-mono text-cyan-300 mt-1.5"
+            >
+              Rp 0
+            </p>
+            <p id="kpiVideoDoneBadge" class="text-[11px] text-slate-400 mt-1">
+              0/398 Video Selesai
+            </p>
+          </div>
+          <div class="panel-card rounded-2xl p-4 border-l-4 border-l-amber-400">
+            <span class="text-xs text-slate-400">Target Bulanan</span>
+            <p
+              class="text-lg sm:text-xl font-extrabold font-mono text-amber-300 mt-1.5"
+            >
+              Rp 2.000.000 / bln
+            </p>
+            <p id="kpiMonthsHitTarget" class="text-[11px] text-slate-400 mt-1">
+              0 dari 7 bulan tercapai
+            </p>
+          </div>
+          <div
+            class="panel-card rounded-2xl p-4 border-l-4 border-l-emerald-400"
+          >
+            <span class="text-xs text-slate-400"
+              >Total Claimed (Reporting)</span
+            >
+            <p
+              id="kpiDashboardClaimed"
+              class="text-lg sm:text-xl font-extrabold font-mono text-emerald-300 mt-1.5"
+            >
+              Rp 0
+            </p>
+            <p class="text-[11px] text-slate-400 mt-1">
+              Tersinkron dengan Reporting Space
+            </p>
+          </div>
+        </div>
+
+        <div class="panel-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white">
+                Input &amp; Rekap Income Bulanan (Des 2026 – Jun 2027)
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Isi nominal Affiliate dan Clipping Lokal per bulan; klik Save
+                atau biarkan otomatis tersimpan.
+              </p>
+            </div>
+            <button
+              id="btnLoadSampleIncome"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 transition cursor-pointer self-start sm:self-auto"
+            >
+              Isi Contoh Proyeksi
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr
+                  class="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400"
+                >
+                  <th class="py-3 px-3">Bulan</th>
+                  <th class="py-3 px-3">Income Affiliate (Rp)</th>
+                  <th class="py-3 px-3">Income Clipping (Rp)</th>
+                  <th class="py-3 px-3">Total Income</th>
+                  <th class="py-3 px-3">% Target</th>
+                  <th class="py-3 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody
+                id="incomeTableBody"
+                class="divide-y divide-white/5 text-xs sm:text-sm"
+              ></tbody>
+              <tfoot
+                id="incomeTableFoot"
+                class="border-t-2 border-teal-500/30 bg-white/[0.02] font-mono text-xs sm:text-sm font-bold"
+              ></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          <div class="lg:col-span-8 panel-card rounded-2xl p-4 sm:p-5">
+            <h2 class="text-base sm:text-lg font-bold text-white mb-3">
+              Chart Gabungan Keseluruhan (Des 2026 – Jun 2027)
+            </h2>
+            <canvas
+              id="comboChartCanvas"
+              class="w-full h-[280px] sm:h-[300px]"
+            ></canvas>
+          </div>
+          <div
+            class="lg:col-span-4 panel-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between"
+          >
+            <h2 class="text-base sm:text-lg font-bold text-white">
+              Komposisi Total Keseluruhan
+            </h2>
+            <div class="my-2 flex justify-center">
+              <canvas
+                id="totalPieCanvas"
+                class="w-full max-w-[220px] h-[200px]"
+              ></canvas>
+            </div>
+            <div
+              id="totalPieLegend"
+              class="space-y-1.5 text-xs font-mono border-t border-white/10 pt-3"
+            ></div>
+          </div>
+        </div>
+
+        <div class="panel-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <h2 class="text-base sm:text-lg font-bold text-white">
+            Diagram Lingkaran Income Setiap Bulan (7 Bulan)
+          </h2>
+          <div
+            id="monthlyPiesGrid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          ></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CHECKLIST -->
+      <section
+        id="panel-checklist"
+        class="tab-content hidden space-y-5 sm:space-y-6"
+      >
+        <div class="panel-card rounded-2xl p-4 sm:p-5">
+          <div
+            class="flex flex-col md:flex-row md:items-center justify-between gap-4"
+          >
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white">
+                Checklist Target &amp; Pencapaian Detail Per Bulan (Des 2026 –
+                Jul 2027)
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">
+                Rincian target spesifik tiap bulan serta hubungannya dengan 1
+                Campaign Clipper &amp; Affiliate Type per minggu.
+              </p>
+            </div>
+            <div
+              class="bg-[#070b12] border border-teal-500/25 rounded-2xl p-4 w-full md:w-auto md:min-w-[220px]"
+            >
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-400">Progres Bulanan</span>
+                <span
+                  id="milestonePctText"
+                  class="font-mono font-bold text-teal-300"
+                  >0%</span
+                >
+              </div>
+              <div
+                class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden"
+              >
+                <div
+                  id="milestonePctBar"
+                  class="h-full bg-gradient-to-r from-teal-400 to-cyan-400 transition-all duration-300"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <p
+                id="milestoneCountText"
+                class="text-[11px] font-mono text-slate-400 mt-1.5"
+              >
+                0 / 0 tercapai
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="milestonePhasesContainer"
+          class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"
+        ></div>
+
+        <div
+          class="panel-card rounded-2xl p-4 sm:p-5 space-y-4 border border-teal-400/25"
+        >
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+          >
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-white">
+                🔗 Hubungan Mingguan: 1 Campaign Clipper &amp; Affiliate Type
+              </h3>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Setiap minggu cukup 1 Campaign Clipper &amp; 1 Affiliate Type
+                beserta link-nya.
+              </p>
+            </div>
+            <span
+              class="text-[11px] font-mono text-teal-300 bg-teal-500/10 px-3 py-1 rounded-full border border-teal-500/25 self-start sm:self-auto"
+              >30 Minggu Aktif</span
+            >
+          </div>
+          <div
+            id="weeklyCampaignHubGrid"
+            class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 max-h-[520px] overflow-y-auto pr-1"
+          ></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: JADWAL HARIAN -->
+      <section
+        id="panel-schedule"
+        class="tab-content hidden space-y-4 sm:space-y-5"
+      >
+        <div class="panel-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div
+            class="flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+          >
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white">
+                Jadwal Harian (8 Des 2026 – 30 Jun 2027 • 205 Hari)
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <span
+                id="schedAffCount"
+                class="px-3 py-1.5 rounded-xl bg-teal-500/15 text-teal-300 border border-teal-500/30"
+                >Affiliate: 0/199</span
+              >
+              <span
+                id="schedClipCount"
+                class="px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"
+                >Clipping: 0/199</span
+              >
+              <span
+                id="schedVisibleCount"
+                class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30"
+                >Tampil: 205 hari</span
+              >
+            </div>
+          </div>
+
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-3 border-t border-white/10"
+          >
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Fase</label>
+              <select
+                id="filterPhase"
+                class="w-full px-3 py-2 rounded-xl text-xs bg-[#070b12] border border-white/15 text-slate-100"
+              >
+                <option value="all">Semua Fase (205 Hari)</option>
+                <option value="research">
+                  Fase 1: Research (8–13 Des 2026)
+                </option>
+                <option value="making">
+                  Fase 2: Making Content (199 Hari)
+                </option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Bulan</label>
+              <select
+                id="filterMonth"
+                class="w-full px-3 py-2 rounded-xl text-xs bg-[#070b12] border border-white/15 text-slate-100"
+              >
+                <option value="all">Semua Bulan</option>
+                <option value="2026-12">Desember 2026</option>
+                <option value="2027-01">Januari 2027</option>
+                <option value="2027-02">Februari 2027</option>
+                <option value="2027-03">Maret 2027</option>
+                <option value="2027-04">April 2027</option>
+                <option value="2027-05">Mei 2027</option>
+                <option value="2027-06">Juni 2027</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1"
+                >Filter Shift &amp; Jam</label
+              >
+              <select
+                id="filterShift"
+                class="w-full px-3 py-2 rounded-xl text-xs bg-[#070b12] border border-white/15 text-slate-100"
+              >
+                <option value="all">Semua Shift &amp; Jam</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1"
+                >Filter Slot Waktu Konten</label
+              >
+              <select
+                id="filterSlot"
+                class="w-full px-3 py-2 rounded-xl text-xs bg-[#070b12] border border-white/15 text-slate-100"
+              >
+                <option value="all">Semua Slot Waktu</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Cari</label>
+              <input
+                id="filterSearch"
+                type="text"
+                placeholder="Tanggal, shift, slot, topik..."
+                class="w-full px-3 py-2 rounded-xl text-xs bg-[#070b12] border border-white/15 text-slate-100 placeholder-slate-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto max-h-[650px]">
+            <table class="w-full text-left border-collapse min-w-[820px]">
+              <thead
+                class="sticky top-0 z-10 bg-[#0b111c] border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400"
+              >
+                <tr>
+                  <th class="py-3.5 px-3">Tanggal</th>
+                  <th class="py-3.5 px-3">Fase</th>
+                  <th class="py-3.5 px-3">Shift CCO &amp; Jam</th>
+                  <th class="py-3.5 px-3">Slot Waktu Konten</th>
+                  <th class="py-3.5 px-3">1. Video Affiliate</th>
+                  <th class="py-3.5 px-3">2. Video Clipping</th>
+                  <th class="py-3.5 px-3">Fokus / Catatan</th>
+                </tr>
+              </thead>
+              <tbody
+                id="scheduleTableBody"
+                class="divide-y divide-white/5 text-xs"
+              ></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: REPORTING SPACE (TATA LETAK DASHBOARD & GRAFIK INCOME) -->
+      <section
+        id="panel-reporting"
+        class="tab-content hidden space-y-5 sm:space-y-6"
+      >
+        <!-- KPI Cards: Total Claimed, Total Unclaimed, Total Keseluruhan, Link Google Sheets -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"
+        >
+          <div
+            class="panel-card rounded-2xl p-4 border-l-4 border-l-emerald-400"
+          >
+            <span class="text-xs text-slate-400">Total Claimed</span>
+            <p
+              id="repKpiClaimed"
+              class="text-lg sm:text-xl font-extrabold font-mono text-emerald-300 mt-1.5"
+            >
+              Rp 0
+            </p>
+            <p id="repKpiClaimedSub" class="text-[11px] text-slate-400 mt-1">
+              Masuk ke Total Income
+            </p>
+          </div>
+          <div class="panel-card rounded-2xl p-4 border-l-4 border-l-rose-400">
+            <span class="text-xs text-slate-400">Total Unclaimed</span>
+            <p
+              id="repKpiUnclaimed"
+              class="text-lg sm:text-xl font-extrabold font-mono text-rose-300 mt-1.5"
+            >
+              Rp 0
+            </p>
+            <p id="repKpiUnclaimedSub" class="text-[11px] text-slate-400 mt-1">
+              Tercatat terpisah di Chart
+            </p>
+          </div>
+          <div class="panel-card rounded-2xl p-4 border-l-4 border-l-cyan-400">
+            <span class="text-xs text-slate-400"
+              >Total Keseluruhan (Claim + Gagal)</span
+            >
+            <p
+              id="repKpiGrandTotal"
+              class="text-lg sm:text-xl font-extrabold font-mono text-cyan-300 mt-1.5"
+            >
+              Rp 0
+            </p>
+            <p id="repScopeBadge" class="text-[11px] text-slate-400 mt-1">
+              Tampilan: Total Keseluruhan
+            </p>
+          </div>
+          <div
+            class="panel-card rounded-2xl p-4 border-l-4 border-l-amber-400 flex flex-col justify-between"
+          >
+            <div>
+              <span class="text-xs text-slate-400"
+                >Dokumen Google Sheets Report</span
+              >
+              <p
+                id="repSheetStatusLabel"
+                class="text-xs sm:text-sm font-bold text-amber-300 mt-1.5 truncate"
+              >
+                Belum ada link tersimpan
+              </p>
+            </div>
+            <a
+              id="repSheetOpenLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 inline-flex items-center gap-1 text-[11px] font-mono text-cyan-300 hover:underline pointer-events-none opacity-45"
+            >
+              Buka Google Sheets ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom Link Report Menyatu Saat Save ke G.Sheets + Filter Bulan / Total Keseluruhan -->
+        <div class="panel-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div
+            class="flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+          >
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white">
+                Link Report Google Sheets
+              </h2>
+            </div>
+            <div class="w-full lg:w-64">
+              <select
+                id="repViewModeSelect"
+                class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-[#070b12] border border-teal-500/35 text-teal-200"
+              >
+                <option value="all">Total Bulan</option>
+                <option value="0">Desember 2026</option>
+                <option value="1">Januari 2027</option>
+                <option value="2">Februari 2027</option>
+                <option value="3">Maret 2027</option>
+                <option value="4">April 2027</option>
+                <option value="5">Mei 2027</option>
+                <option value="6">Juni 2027</option>
+              </select>
+            </div>
+          </div>
+
+          <div
+            class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2 border-t border-white/10"
+          >
+            <input
+              id="repSheetUrlInput"
+              type="url"
+              placeholder="https://docs.google.com/spreadsheets/d/..."
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#070b12] border border-cyan-500/30 focus:border-cyan-400 font-mono text-xs text-cyan-200 placeholder-slate-500 outline-none"
+            />
+            <button
+              id="btnSaveSheetLink"
+              type="button"
+              class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 transition cursor-pointer whitespace-nowrap"
+            >
+              🔗 Save Link ke Page
+            </button>
+          </div>
+
+          <div
+            id="repMergedSheetBanner"
+            class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+          >
+            <div class="min-w-0">
+              <span class="font-semibold text-emerald-300"
+                >✓ Link Google Sheets menyatu dengan page:</span
+              >
+              <span
+                id="repMergedSheetText"
+                class="font-mono text-cyan-200 ml-1.5 break-all"
+              ></span>
+            </div>
+            <a
+              id="repMergedSheetAnchor"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/40 font-mono text-[11px] shrink-0 self-start sm:self-auto"
+            >
+              Buka G.Sheets ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Form Input Claim / Unclaimed -> Submit ke Total Income & Chart -->
+        <div
+          class="panel-card rounded-2xl p-4 sm:p-5 space-y-4 border border-teal-400/25"
+        >
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">
+              Input Claim &amp; Unclaimed (Otomatis Update Total Income &amp;
+              Chart)
+            </h2>
+          </div>
+
+          <form
+            id="repClaimForm"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"
+          >
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Bulan</label>
+              <select
+                id="repInputMonth"
+                class="w-full px-3 py-2 rounded-xl text-xs bg-[#070b12] border border-white/15 text-slate-100"
+              >
+                <option value="0">Desember 2026</option>
+                <option value="1">Januari 2027</option>
+                <option value="2">Februari 2027</option>
+                <option value="3">Maret 2027</option>
+                <option value="4">April 2027</option>
+                <option value="5">Mei 2027</option>
+                <option value="6">Juni 2027</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1"
+                >Status Claim</label
+              >
+              <select
+                id="repInputStatus"
+                class="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-[#070b12] border border-white/15 text-slate-100"
+              >
+                <option value="claimed">Claimed</option>
+                <option value="unclaimed">Unclaimed</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1"
+                >Nominal (Rp)</label
+              >
+              <input
+                id="repInputAmount"
+                type="number"
+                min="0"
+                step="1000"
+                placeholder="Contoh: 250000"
+                class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-[#070b12] border border-teal-500/35 text-teal-200 placeholder-slate-500 outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1"
+                >Keterangan / Campaign</label
+              >
+              <input
+                id="repInputNote"
+                type="text"
+                placeholder="Contoh: Payout Clipping Mgg 1"
+                class="w-full px-3 py-2 rounded-xl text-xs bg-[#070b12] border border-white/15 text-white placeholder-slate-500 outline-none"
+              />
+            </div>
+            <div class="flex items-end">
+              <button
+                type="submit"
+                class="w-full px-4 py-2 rounded-xl text-xs font-bold bg-teal-500 hover:bg-teal-400 text-slate-950 transition cursor-pointer"
+              >
+                Submit &amp; Update Chart
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tabel Rekap Claimed vs Unclaimed Berbulan & Total Keseluruhan -->
+        <div class="panel-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">
+              Rekap Claim &amp; Unclaimed Per Bulan &amp; Total Keseluruhan
+            </h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr
+                  class="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400"
+                >
+                  <th class="py-3 px-3">Bulan</th>
+                  <th class="py-3 px-3">Total Claimed (Rp)</th>
+                  <th class="py-3 px-3">Unclaimed (Rp)</th>
+                  <th class="py-3 px-3">Total Bulan Ini</th>
+                  <th class="py-3 px-3">% Claim Rate</th>
+                  <th class="py-3 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody
+                id="repMonthlyTableBody"
+                class="divide-y divide-white/5 text-xs sm:text-sm"
+              ></tbody>
+              <tfoot
+                id="repMonthlyTableFoot"
+                class="border-t-2 border-teal-500/30 bg-white/[0.02] font-mono text-xs sm:text-sm font-bold"
+              ></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Chart Gabungan Bulanan / Total Keseluruhan + Pie Total Keseluruhan (Seperti Dashboard) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          <div class="lg:col-span-8 panel-card rounded-2xl p-4 sm:p-5">
+            <h2
+              id="repComboTitle"
+              class="text-base sm:text-lg font-bold text-white mb-3"
+            >
+              Chart Claimed vs Unclaimed (Bulanan &amp; Total Keseluruhan)
+            </h2>
+            <canvas
+              id="repComboChartCanvas"
+              class="w-full h-[280px] sm:h-[300px]"
+            ></canvas>
+          </div>
+          <div
+            class="lg:col-span-4 panel-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between"
+          >
+            <h2 class="text-base sm:text-lg font-bold text-white">
+              Komposisi Claimed vs Unclaimed
+            </h2>
+            <div class="my-2 flex justify-center">
+              <canvas
+                id="repTotalPieCanvas"
+                class="w-full max-w-[220px] h-[200px]"
+              ></canvas>
+            </div>
+            <div
+              id="repTotalPieLegend"
+              class="space-y-1.5 text-xs font-mono border-t border-white/10 pt-3"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Diagram Lingkaran Setiap Bulan (7 Bulan) -->
+        <div class="panel-card rounded-2xl p-4 sm:p-5 space-y-4">
+          <h2 class="text-base sm:text-lg font-bold text-white">
+            Diagram Lingkaran Claimed &amp; Unclaimed Setiap Bulan (7 Bulan)
+          </h2>
+          <div
+            id="repMonthlyPiesGrid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          ></div>
+        </div>
+
+        <!-- Riwayat Input Claim / Unclaimed -->
+        <div class="panel-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-bold text-white">
+            Riwayat Submit Claim &amp; Unclaimed
+          </h3>
+          <div
+            id="repLogsList"
+            class="space-y-2 text-xs font-mono max-h-[240px] overflow-y-auto"
+          >
+            <p class="text-slate-500">Belum ada riwayat submit baru.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const STORAGE_KEY = "ahmad_wahyu_ummams_goals_planner_v11";
+      const MONTHLY_TARGET = 2000000;
+      const UNDO_EXPIRY_MS = 24 * 60 * 60 * 1000;
+
+      const MONTHS = [
+        {
+          key: "2026-12",
+          short: "Des 2026",
+          name: "Desember 2026",
+          sampleAff: 150000,
+          sampleClip: 100000,
+        },
+        {
+          key: "2027-01",
+          short: "Jan 2027",
+          name: "Januari 2027",
+          sampleAff: 400000,
+          sampleClip: 250000,
+        },
+        {
+          key: "2027-02",
+          short: "Feb 2027",
+          name: "Februari 2027",
+          sampleAff: 650000,
+          sampleClip: 450000,
+        },
+        {
+          key: "2027-03",
+          short: "Mar 2027",
+          name: "Maret 2027",
+          sampleAff: 900000,
+          sampleClip: 600000,
+        },
+        {
+          key: "2027-04",
+          short: "Apr 2027",
+          name: "April 2027",
+          sampleAff: 1150000,
+          sampleClip: 750000,
+        },
+        {
+          key: "2027-05",
+          short: "Mei 2027",
+          name: "Mei 2027",
+          sampleAff: 1300000,
+          sampleClip: 800000,
+        },
+        {
+          key: "2027-06",
+          short: "Jun 2027",
+          name: "Juni 2027",
+          sampleAff: 1450000,
+          sampleClip: 900000,
+        },
+      ];
+
+      const SHIFT_OPTIONS = [
+        "Shift pagi (07.00-16.00)",
+        "Shift pagi (08.00-17.00)",
+        "Shift pagi (09.00-18.00)",
+        "Shift pagi (10.00-19.00)",
+        "Shift siang (11.00-20.00)",
+        "Shift siang (12.00-21.00)",
+        "Shift siang (13.00-22.00)",
+        "Shift sore (15.00-00.00)",
+        "Shift sore (16.00-01.00)",
+        "Shift malam (20.00-05.00)",
+        "Shift malam (21.00-06.00)",
+      ];
+
+      const SLOT_OPTIONS = ["2 jam Bfr work", "2 jam Aft work", "As you want"];
+
+      const MONTHLY_CHECKLIST = [
+        {
+          month: "Desember 2026",
+          items: [
+            {
+              id: "dec_1",
+              title:
+                "Riset 2 side job (Affiliate & Clipping Lokal) + cek rules/komisi",
+              note: "Target spesifik Desember 2026: fondasi & campaign terpilih.",
+            },
+            {
+              id: "dec_2",
+              title:
+                "Akun siap, template CapCut 9:16 jadi, & mulai posting harian (14–31 Des)",
+              note: "Target spesifik Desember 2026: 18 hari making content awal.",
+            },
+          ],
+        },
+        {
+          month: "Januari 2027",
+          items: [
+            {
+              id: "jan_1",
+              title:
+                "Adaptasi penuh ritme 11 variasi shift CCO di Januari 2027",
+              note: "Target spesifik Januari 2027: konsisten pakai 2 jam Bfr/Aft work atau As you want.",
+            },
+            {
+              id: "jan_2",
+              title:
+                "Uji minimal 3 variasi hook per kategori konten di Januari 2027",
+              note: "Target spesifik Januari 2027: catat retensi & CTR awal tiap video.",
+            },
+          ],
+        },
+        {
+          month: "Februari 2027",
+          items: [
+            {
+              id: "feb_1",
+              title:
+                "Raih komisi affiliate / payout clipping pertama di Februari 2027",
+              note: "Target spesifik Februari 2027: validasi sumber income berjalan.",
+            },
+            {
+              id: "feb_2",
+              title:
+                "Evaluasi mingguan produk & campaign terbaik di Februari 2027",
+              note: "Target spesifik Februari 2027: fokuskan 80% waktu ke format yang konversi.",
+            },
+          ],
+        },
+        {
+          month: "Maret 2027",
+          items: [
+            {
+              id: "mar_1",
+              title:
+                "Standarisasi template editing & alur naskah cepat di Maret 2027",
+              note: "Target spesifik Maret 2027: pangkas waktu produksi per video.",
+            },
+            {
+              id: "mar_2",
+              title:
+                "Siapkan stok video cadangan khusus shift sore & malam di Maret 2027",
+              note: "Target spesifik Maret 2027: cegah bolong upload saat jam kerja padat.",
+            },
+          ],
+        },
+        {
+          month: "April 2027",
+          items: [
+            {
+              id: "apr_1",
+              title: "Optimasi hook, judul, & jam upload di April 2027",
+              note: "Target spesifik April 2027: tingkatkan rata-rata views & klik produk.",
+            },
+            {
+              id: "apr_2",
+              title:
+                "Jaga konsistensi upload harian penuh sepanjang April 2027",
+              note: "Target spesifik April 2027: disiplin eksekusi 1 Affiliate + 1 Clipping/hari.",
+            },
+          ],
+        },
+        {
+          month: "Mei 2027",
+          items: [
+            {
+              id: "mei_1",
+              title:
+                "Dorong income bulanan mendekati / mencapai Rp 2.000.000 di Mei 2027",
+              note: "Target spesifik Mei 2027: evaluasi selisih income terhadap target Rp 2 jt.",
+            },
+            {
+              id: "mei_2",
+              title:
+                "Susun draf SOP pribadi (riset, edit, upload, pencatatan) di Mei 2027",
+              note: "Target spesifik Mei 2027: dokumentasi alur kerja tertulis.",
+            },
+          ],
+        },
+        {
+          month: "Juni 2027",
+          items: [
+            {
+              id: "jun_1",
+              title: "Achieve target income bulanan Rp 2.000.000 di Juni 2027",
+              note: "Target spesifik Juni 2027: penutupan 6 bulan fokus utama tercapai.",
+            },
+            {
+              id: "jun_2",
+              title:
+                "Finalisasi SOP pribadi & siapkan transisi ekspansi di Juni 2027",
+              note: "Target spesifik Juni 2027: bidang utama siap berjalan terstruktur.",
+            },
+          ],
+        },
+        {
+          month: "Juli 2027",
+          items: [
+            {
+              id: "jul_1",
+              title:
+                "Nikmati hasil bidang utama (Affiliate + Clipping) di Juli 2027",
+              note: "Target spesifik Juli 2027 (Bulan ke-7): jalankan sesuai SOP yang sudah jadi.",
+            },
+            {
+              id: "jul_2",
+              title: "Tambah 1 bidang baru (ekspansi terukur) di Juli 2027",
+              note: "Target spesifik Juli 2027 (Bulan ke-7): buka 1 jalur baru tanpa mengorbankan bidang utama.",
+            },
+          ],
+        },
+      ];
+
+      const DAY_NAMES = [
+        "Minggu",
+        "Senin",
+        "Selasa",
+        "Rabu",
+        "Kamis",
+        "Jumat",
+        "Sabtu",
+      ];
+      const AFF_TOPICS = [
+        "Aksesoris Kerja & Laptop",
+        "Outfit Pria Smart Casual",
+        "Gadget & Audio Harian",
+        "Meja Kerja & Organizing",
+      ];
+      const CLIP_TOPICS = [
+        "Podcast Bisnis & Karier",
+        "Edukasi Finansial Lokal",
+        "Tech & AI Insights",
+        "Produktivitas & Mindset",
+      ];
+
+      function buildInitialWeeklyCampaigns() {
+        const defaults = [
+          {
+            clipper: "MY CLIPPERS — Podcast & Bisnis",
+            affiliate: "Affiliate Smart Desk & Tech",
+            url: "https://example.com/campaign-w1",
+          },
+          {
+            clipper: "MY CLIPPERS — Finansial & Karier",
+            affiliate: "Affiliate Fashion & Daily Carry",
+            url: "https://example.com/campaign-w2",
+          },
+          {
+            clipper: "AGUSTUS GO!!! — Kreator Lokal",
+            affiliate: "Affiliate Audio & Productivity",
+            url: "https://example.com/campaign-w3",
+          },
+          {
+            clipper: "MY CLIPPERS — AI & Workflow",
+            affiliate: "Affiliate Home & Workspace",
+            url: "https://example.com/campaign-w4",
+          },
+        ];
+        const weeks = {};
+        for (let w = 1; w <= 30; w++) {
+          const d = defaults[(w - 1) % defaults.length];
+          weeks[w] = {
+            weekNum: w,
+            clipperCampaign: `${d.clipper} (Mgg ${w})`,
+            affiliateType: `${d.affiliate} (Mgg ${w})`,
+            linkUrl: d.url,
+          };
+        }
+        return weeks;
+      }
+
+      function buildInitialSchedule() {
+        const start = new Date(2026, 11, 8);
+        const end = new Date(2027, 5, 30);
+        const rows = [];
+        let idx = 0;
+
+        for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+          const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+          const isRes = iso <= "2026-12-13";
+          const weekNum = Math.floor(idx / 7) + 1;
+
+          rows.push({
+            date: iso,
+            dayName: DAY_NAMES[d.getDay()],
+            weekNum,
+            phase: isRes ? "research" : "making",
+            shiftValue: SHIFT_OPTIONS[idx % SHIFT_OPTIONS.length],
+            slotTime: SLOT_OPTIONS[idx % SLOT_OPTIONS.length],
+            affTopic: isRes
+              ? "Riset Produk Affiliate"
+              : AFF_TOPICS[idx % AFF_TOPICS.length],
+            affDone: false,
+            clipTopic: isRes
+              ? "Riset Campaign Clipping"
+              : CLIP_TOPICS[idx % CLIP_TOPICS.length],
+            clipDone: false,
+            note: isRes
+              ? "Persiapan akun & rules campaign"
+              : "1 video affiliate + 1 video clipping",
+          });
+          idx++;
+        }
+        return rows;
+      }
+
+      function createInitialState() {
+        const income = {};
+        const reportClaims = {};
+        MONTHS.forEach((_, i) => {
+          income[i] = { affiliate: 0, clipping: 0 };
+          reportClaims[i] = { claimed: 0, unclaimed: 0 };
+        });
+        const checks = {};
+        MONTHLY_CHECKLIST.forEach((m) =>
+          m.items.forEach((it) => {
+            checks[it.id] = false;
+          }),
+        );
+        return {
+          income,
+          reportClaims,
+          reportLogs: [],
+          sheetUrl: "",
+          checks,
+          weeklyCampaigns: buildInitialWeeklyCampaigns(),
+          schedule: buildInitialSchedule(),
+          lastSavedAt: Date.now(),
+        };
+      }
+
+      let undoStack = [];
+      let state = loadState();
+
+      function cloneState(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function checkAndExpireUndo(showNotice = false) {
+        const savedTs = Number(state.lastSavedAt || 0);
+        if (
+          savedTs > 0 &&
+          Date.now() - savedTs >= UNDO_EXPIRY_MS &&
+          undoStack.length > 0
+        ) {
+          undoStack = [];
+          updateUndoButton();
+          if (showNotice)
+            notifyToast(
+              "Waktu 1x24 jam setelah Save terlewati — riwayat Undo otomatis direset ke 0.",
+            );
+        }
+      }
+
+      function pushUndoSnapshot() {
+        checkAndExpireUndo(false);
+        undoStack.push(cloneState(state));
+        if (undoStack.length > 25) undoStack.shift();
+        updateUndoButton();
+      }
+
+      function updateUndoButton() {
+        const btn = document.getElementById("btnUndo");
+        const cnt = document.getElementById("undoCount");
+        cnt.textContent = String(undoStack.length);
+        btn.disabled = undoStack.length === 0;
+      }
+
+      function normalizeSheetUrl(raw) {
+        const s = (raw || "").trim();
+        if (!s) return "";
+        if (/^https?:\/\//i.test(s)) return s;
+        return "https://" + s;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createInitialState();
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.schedule) || parsed.schedule.length !== 205)
+            return createInitialState();
+          if (!parsed.weeklyCampaigns)
+            parsed.weeklyCampaigns = buildInitialWeeklyCampaigns();
+          if (!parsed.reportClaims) {
+            parsed.reportClaims = {};
+            MONTHS.forEach((_, i) => {
+              parsed.reportClaims[i] = { claimed: 0, unclaimed: 0 };
+            });
+          }
+          if (!Array.isArray(parsed.reportLogs)) parsed.reportLogs = [];
+          if (typeof parsed.sheetUrl !== "string") parsed.sheetUrl = "";
+          if (!parsed.lastSavedAt) parsed.lastSavedAt = Date.now();
+          return parsed;
+        } catch {
+          return createInitialState();
+        }
+      }
+
+      function persistAndMergeSheetLink(showToastMsg = false) {
+        const urlInput = document.getElementById("repSheetUrlInput");
+        if (urlInput && urlInput.value.trim() !== "") {
+          state.sheetUrl = normalizeSheetUrl(urlInput.value);
+        }
+        state.lastSavedAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderReportingSpace();
+        if (showToastMsg) {
+          notifyToast(
+            state.sheetUrl
+              ? "Data & Link Google Sheets tersimpan menyatu dengan page."
+              : "Perubahan tersimpan dengan mulus.",
+          );
+        }
+      }
+
+      function formatRp(n) {
+        return "Rp " + (Number(n) || 0).toLocaleString("id-ID");
+      }
+
+      function notifyToast(msg) {
+        const wrap = document.getElementById("toastWrap");
+        const el = document.createElement("div");
+        el.className =
+          "pointer-events-auto px-4 py-3 rounded-xl bg-[#0d1826] border border-teal-400/40 text-teal-200 text-xs font-medium shadow-2xl transition-opacity duration-200";
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          setTimeout(() => el.remove(), 220);
+        }, 2300);
+      }
+
+      function setupCanvas(canvas, hCss) {
+        const w = Math.max(
+          200,
+          canvas.parentElement ? canvas.parentElement.clientWidth : 360,
+        );
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(hCss * dpr);
+        canvas.style.height = `${hCss}px`;
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h: hCss };
+      }
+
+      function drawDualBarLineChart(
+        canvas,
+        seriesA,
+        seriesB,
+        labelA,
+        labelB,
+        colorA,
+        colorB,
+        targetLineVal = 0,
+      ) {
+        if (!canvas) return;
+        const { ctx, w, h } = setupCanvas(canvas, 290);
+        ctx.clearRect(0, 0, w, h);
+
+        const pl = 56,
+          pr = 14,
+          pt = 18,
+          pb = 36;
+        const cw = Math.max(100, w - pl - pr);
+        const ch = Math.max(90, h - pt - pb);
+
+        const tot = seriesA.map(
+          (v, i) => Number(v || 0) + Number(seriesB[i] || 0),
+        );
+        const maxVal = Math.max(
+          targetLineVal * 1.2,
+          ...seriesA,
+          ...seriesB,
+          ...tot,
+          1000000,
+        );
+        const niceMax = Math.ceil(maxVal / 500000) * 500000;
+
+        ctx.font = '11px "JetBrains Mono", monospace';
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        for (let s = 0; s <= 4; s++) {
+          const v = (niceMax / 4) * s;
+          const y = pt + ch - (v / niceMax) * ch;
+          ctx.strokeStyle = "rgba(148,163,184,0.12)";
+          ctx.beginPath();
+          ctx.moveTo(pl, y);
+          ctx.lineTo(pl + cw, y);
+          ctx.stroke();
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillText(v === 0 ? "0" : `${Math.round(v / 1000)}rb`, pl - 8, y);
+        }
+
+        const gw = cw / MONTHS.length;
+        const bw = Math.min(20, Math.max(7, gw * 0.25));
+        for (let i = 0; i < MONTHS.length; i++) {
+          const cx = pl + gw * i + gw / 2;
+          const ha = ((Number(seriesA[i]) || 0) / niceMax) * ch;
+          const hb = ((Number(seriesB[i]) || 0) / niceMax) * ch;
+          ctx.fillStyle = colorA;
+          ctx.fillRect(cx - bw - 2, pt + ch - ha, bw, ha);
+          ctx.fillStyle = colorB;
+          ctx.fillRect(cx + 2, pt + ch - hb, bw, hb);
+
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = "11px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          ctx.fillText(MONTHS[i].short, cx, pt + ch + 10);
+        }
+
+        if (targetLineVal > 0) {
+          const yt = pt + ch - (targetLineVal / niceMax) * ch;
+          ctx.save();
+          ctx.setLineDash([6, 5]);
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(pl, yt);
+          ctx.lineTo(pl + cw, yt);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.strokeStyle = "#f8fafc";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        tot.forEach((v, i) => {
+          const x = pl + gw * i + gw / 2;
+          const y = pt + ch - (v / niceMax) * ch;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      function drawPie(
+        canvas,
+        a,
+        b,
+        sizePx,
+        lw,
+        labelA,
+        labelB,
+        colorA,
+        colorB,
+      ) {
+        if (!canvas) return;
+        const { ctx, w, h } = setupCanvas(canvas, sizePx);
+        ctx.clearRect(0, 0, w, h);
+        const valA = Math.max(0, Number(a) || 0);
+        const valB = Math.max(0, Number(b) || 0);
+        const sum = valA + valB;
+        const cx = w / 2,
+          cy = h / 2;
+        const r = Math.max(22, Math.min(cx, cy) - lw / 2 - 4);
+
+        ctx.lineWidth = lw;
+        ctx.strokeStyle = "rgba(148,163,184,0.14)";
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if (sum > 0) {
+          const start = -Math.PI / 2;
+          const sweepA = (valA / sum) * Math.PI * 2;
+          if (valA > 0) {
+            ctx.strokeStyle = colorA;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, start, start + sweepA);
+            ctx.stroke();
+          }
+          if (valB > 0) {
+            ctx.strokeStyle = colorB;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, start + sweepA, start + Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = 'bold 11px "JetBrains Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        if (sum === 0) {
+          ctx.fillStyle = "#64748b";
+          ctx.fillText("Rp 0", cx, cy);
+        } else {
+          const pctA = Math.round((valA / sum) * 100);
+          ctx.fillText(`${pctA}% ${labelA}`, cx, cy - 6);
+          ctx.fillStyle = colorB;
+          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.fillText(`${100 - pctA}% ${labelB}`, cx, cy + 8);
+        }
+      }
+
+      function getTotalClaimedAllMonths() {
+        return MONTHS.reduce(
+          (acc, _, i) => acc + Number(state.reportClaims[i]?.claimed || 0),
+          0,
+        );
+      }
+
+      function getTotalUnclaimedAllMonths() {
+        return MONTHS.reduce(
+          (acc, _, i) => acc + Number(state.reportClaims[i]?.unclaimed || 0),
+          0,
+        );
+      }
+
+      function renderDashboard() {
+        const tbody = document.getElementById("incomeTableBody");
+        const tfoot = document.getElementById("incomeTableFoot");
+        tbody.innerHTML = "";
+
+        let sumA = 0,
+          sumC = 0,
+          hitCount = 0;
+        MONTHS.forEach((m, i) => {
+          const a = Number(state.income[i]?.affiliate || 0);
+          const c = Number(state.income[i]?.clipping || 0);
+          const t = a + c;
+          sumA += a;
+          sumC += c;
+          if (t >= MONTHLY_TARGET) hitCount++;
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+          <td class="py-3 px-3 font-semibold text-white">${m.name}</td>
+          <td class="py-3 px-3"><input type="number" min="0" step="10000" data-m="${i}" data-f="affiliate" value="${a}" class="inc-in w-28 sm:w-36 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#070b12] border border-teal-500/35 font-mono text-xs text-teal-300" /></td>
+          <td class="py-3 px-3"><input type="number" min="0" step="10000" data-m="${i}" data-f="clipping" value="${c}" class="inc-in w-28 sm:w-36 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#070b12] border border-cyan-500/35 font-mono text-xs text-cyan-300" /></td>
+          <td class="py-3 px-3 font-mono font-bold text-white whitespace-nowrap">${formatRp(t)}</td>
+          <td class="py-3 px-3 font-mono text-xs text-slate-300">${Math.round((t / MONTHLY_TARGET) * 100)}%</td>
+          <td class="py-3 px-3 text-xs font-semibold ${t >= MONTHLY_TARGET ? "text-emerald-300" : "text-amber-300"}">${t >= MONTHLY_TARGET ? "Tercapai" : "Proses"}</td>
+        `;
+          tbody.appendChild(tr);
+        });
+
+        const grand = sumA + sumC;
+        tfoot.innerHTML = `
+        <tr>
+          <td class="py-3 px-3 text-white">TOTAL</td>
+          <td class="py-3 px-3 text-teal-300 whitespace-nowrap">${formatRp(sumA)}</td>
+          <td class="py-3 px-3 text-cyan-300 whitespace-nowrap">${formatRp(sumC)}</td>
+          <td class="py-3 px-3 text-amber-300 whitespace-nowrap">${formatRp(grand)}</td>
+          <td class="py-3 px-3 text-slate-300">${Math.round((grand / (MONTHLY_TARGET * 7)) * 100)}%</td>
+          <td class="py-3 px-3 text-slate-400">${hitCount}/7 Bln</td>
+        </tr>
+      `;
+
+        const making = state.schedule.filter((r) => r.phase === "making");
+        const affDone = making.filter((r) => r.affDone).length;
+        const clipDone = making.filter((r) => r.clipDone).length;
+        const totClaimed = getTotalClaimedAllMonths();
+
+        document.getElementById("kpiTotalIncome").textContent = formatRp(grand);
+        document.getElementById("kpiVideoDoneBadge").textContent =
+          `${affDone + clipDone}/${making.length * 2} Video Selesai`;
+        document.getElementById("kpiMonthsHitTarget").textContent =
+          `${hitCount} dari 7 bulan tercapai`;
+        document.getElementById("kpiDashboardClaimed").textContent =
+          formatRp(totClaimed);
+        document.getElementById("schedAffCount").textContent =
+          `Affiliate: ${affDone}/${making.length}`;
+        document.getElementById("schedClipCount").textContent =
+          `Clipping: ${clipDone}/${making.length}`;
+
+        document.getElementById("totalPieLegend").innerHTML = `
+        <div class="flex justify-between text-teal-300"><span>■ Affiliate</span><span>${formatRp(sumA)}</span></div>
+        <div class="flex justify-between text-cyan-300"><span>■ Clipping Lokal</span><span>${formatRp(sumC)}</span></div>
+      `;
+
+        const grid = document.getElementById("monthlyPiesGrid");
+        grid.innerHTML = "";
+        MONTHS.forEach((m, i) => {
+          const a = Number(state.income[i]?.affiliate || 0);
+          const c = Number(state.income[i]?.clipping || 0);
+          const box = document.createElement("div");
+          box.className =
+            "rounded-2xl bg-[#070b12]/90 border border-white/10 p-4 flex flex-col items-center";
+          box.innerHTML = `
+          <span class="text-xs font-bold text-white mb-2">${m.name}</span>
+          <canvas id="mPie_${i}" class="w-full max-w-[140px] h-[130px]"></canvas>
+          <div class="w-full mt-2 pt-2 border-t border-white/10 text-[11px] font-mono space-y-1">
+            <div class="flex justify-between text-teal-300"><span>Affiliate:</span><span>${formatRp(a)}</span></div>
+            <div class="flex justify-between text-cyan-300"><span>Clipping:</span><span>${formatRp(c)}</span></div>
+          </div>
+        `;
+          grid.appendChild(box);
+        });
+
+        const affArr = MONTHS.map((_, i) =>
+          Number(state.income[i]?.affiliate || 0),
+        );
+        const clipArr = MONTHS.map((_, i) =>
+          Number(state.income[i]?.clipping || 0),
+        );
+        drawDualBarLineChart(
+          document.getElementById("comboChartCanvas"),
+          affArr,
+          clipArr,
+          "Affiliate",
+          "Clipping",
+          "rgba(20, 184, 166, 0.85)",
+          "rgba(6, 182, 212, 0.85)",
+          MONTHLY_TARGET,
+        );
+        drawPie(
+          document.getElementById("totalPieCanvas"),
+          sumA,
+          sumC,
+          200,
+          26,
+          "Aff",
+          "Clip",
+          "#14b8a6",
+          "#06b6d4",
+        );
+        MONTHS.forEach((_, i) => {
+          drawPie(
+            document.getElementById(`mPie_${i}`),
+            state.income[i]?.affiliate || 0,
+            state.income[i]?.clipping || 0,
+            130,
+            18,
+            "Aff",
+            "Clip",
+            "#14b8a6",
+            "#06b6d4",
+          );
+        });
+
+        document.querySelectorAll(".inc-in").forEach((el) => {
+          el.addEventListener("change", (e) => {
+            pushUndoSnapshot();
+            state.income[Number(e.target.dataset.m)][e.target.dataset.f] =
+              Math.max(0, Number(e.target.value) || 0);
+            persistAndMergeSheetLink(false);
+            renderDashboard();
+          });
+        });
+      }
+
+      function renderReportingSpace() {
+        const modeVal =
+          document.getElementById("repViewModeSelect")?.value || "all";
+        const urlInput = document.getElementById("repSheetUrlInput");
+        if (urlInput && urlInput.value !== state.sheetUrl) {
+          urlInput.value = state.sheetUrl || "";
+        }
+
+        const sheetStatus = document.getElementById("repSheetStatusLabel");
+        const sheetOpen = document.getElementById("repSheetOpenLink");
+        const mergedBanner = document.getElementById("repMergedSheetBanner");
+        const mergedText = document.getElementById("repMergedSheetText");
+        const mergedAnchor = document.getElementById("repMergedSheetAnchor");
+
+        if (state.sheetUrl) {
+          sheetStatus.textContent = "Menyatu dengan Page";
+          sheetStatus.className =
+            "text-xs sm:text-sm font-bold text-emerald-300 mt-1.5 truncate";
+          sheetOpen.href = state.sheetUrl;
+          sheetOpen.classList.remove("pointer-events-none", "opacity-45");
+          mergedBanner.classList.remove("hidden");
+          mergedBanner.classList.add("flex");
+          mergedText.textContent = state.sheetUrl;
+          mergedAnchor.href = state.sheetUrl;
+        } else {
+          sheetStatus.textContent = "Belum ada link tersimpan";
+          sheetStatus.className =
+            "text-xs sm:text-sm font-bold text-amber-300 mt-1.5 truncate";
+          sheetOpen.href = "#";
+          sheetOpen.classList.add("pointer-events-none", "opacity-45");
+          mergedBanner.classList.add("hidden");
+          mergedBanner.classList.remove("flex");
+        }
+
+        const isSingleMonth = modeVal !== "all";
+        const selectedIdx = isSingleMonth ? Number(modeVal) : -1;
+
+        const claimedSeries = MONTHS.map((_, i) =>
+          Number(state.reportClaims[i]?.claimed || 0),
+        );
+        const unclaimedSeries = MONTHS.map((_, i) =>
+          Number(state.reportClaims[i]?.unclaimed || 0),
+        );
+
+        const dispClaimed = isSingleMonth
+          ? claimedSeries[selectedIdx] || 0
+          : claimedSeries.reduce((a, b) => a + b, 0);
+        const dispUnclaimed = isSingleMonth
+          ? unclaimedSeries[selectedIdx] || 0
+          : unclaimedSeries.reduce((a, b) => a + b, 0);
+        const dispGrand = dispClaimed + dispUnclaimed;
+
+        document.getElementById("repKpiClaimed").textContent =
+          formatRp(dispClaimed);
+        document.getElementById("repKpiUnclaimed").textContent =
+          formatRp(dispUnclaimed);
+        document.getElementById("repKpiGrandTotal").textContent =
+          formatRp(dispGrand);
+        document.getElementById("repScopeBadge").textContent = isSingleMonth
+          ? `Tampilan Bulan: ${MONTHS[selectedIdx].name}`
+          : "Tampilan: Total Keseluruhan (7 Bulan)";
+
+        const tbody = document.getElementById("repMonthlyTableBody");
+        const tfoot = document.getElementById("repMonthlyTableFoot");
+        tbody.innerHTML = "";
+
+        const rowsToRender = isSingleMonth
+          ? MONTHS.map((m, i) => ({ m, i })).filter((x) => x.i === selectedIdx)
+          : MONTHS.map((m, i) => ({ m, i }));
+
+        let sumCl = 0,
+          sumUn = 0;
+        rowsToRender.forEach(({ m, i }) => {
+          const cl = Number(state.reportClaims[i]?.claimed || 0);
+          const un = Number(state.reportClaims[i]?.unclaimed || 0);
+          const totM = cl + un;
+          sumCl += cl;
+          sumUn += un;
+          const rate = totM > 0 ? Math.round((cl / totM) * 100) : 0;
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+          <td class="py-3 px-3 font-semibold text-white">${m.name}</td>
+          <td class="py-3 px-3"><input type="number" min="0" step="10000" data-rm="${i}" data-rf="claimed" value="${cl}" class="rep-m-in w-28 sm:w-36 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#070b12] border border-emerald-500/35 font-mono text-xs text-emerald-300" /></td>
+          <td class="py-3 px-3"><input type="number" min="0" step="10000" data-rm="${i}" data-rf="unclaimed" value="${un}" class="rep-m-in w-28 sm:w-36 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#070b12] border border-rose-500/35 font-mono text-xs text-rose-300" /></td>
+          <td class="py-3 px-3 font-mono font-bold text-white whitespace-nowrap">${formatRp(totM)}</td>
+          <td class="py-3 px-3 font-mono text-xs text-cyan-300">${rate}%</td>
+          <td class="py-3 px-3 text-xs font-semibold ${cl > 0 ? "text-emerald-300" : "text-slate-400"}">${cl > 0 ? "Ada Claim" : "Kosong"}</td>
+        `;
+          tbody.appendChild(tr);
+        });
+
+        const grandT = sumCl + sumUn;
+        tfoot.innerHTML = `
+        <tr>
+          <td class="py-3 px-3 text-white">${isSingleMonth ? "TOTAL BULAN" : "TOTAL KESELURUHAN"}</td>
+          <td class="py-3 px-3 text-emerald-300 whitespace-nowrap">${formatRp(sumCl)}</td>
+          <td class="py-3 px-3 text-rose-300 whitespace-nowrap">${formatRp(sumUn)}</td>
+          <td class="py-3 px-3 text-cyan-300 whitespace-nowrap">${formatRp(grandT)}</td>
+          <td class="py-3 px-3 text-slate-300">${grandT > 0 ? Math.round((sumCl / grandT) * 100) : 0}%</td>
+          <td class="py-3 px-3 text-slate-400">${rowsToRender.length} Bln</td>
+        </tr>
+      `;
+
+        document.getElementById("repComboTitle").textContent = isSingleMonth
+          ? `Chart Claimed vs Unclaimed — Fokus ${MONTHS[selectedIdx].name} & Keseluruhan`
+          : "Chart Gabungan Claimed vs Unclaimed (Bulanan & Total Keseluruhan)";
+
+        drawDualBarLineChart(
+          document.getElementById("repComboChartCanvas"),
+          claimedSeries,
+          unclaimedSeries,
+          "Claimed",
+          "Unclaimed",
+          "rgba(16, 185, 129, 0.88)",
+          "rgba(244, 63, 94, 0.85)",
+          0,
+        );
+
+        document.getElementById("repTotalPieLegend").innerHTML = `
+        <div class="flex justify-between text-emerald-300"><span>■ Total Claimed</span><span>${formatRp(dispClaimed)}</span></div>
+        <div class="flex justify-between text-rose-300"><span>■ Total Unclaimed</span><span>${formatRp(dispUnclaimed)}</span></div>
+      `;
+
+        drawPie(
+          document.getElementById("repTotalPieCanvas"),
+          dispClaimed,
+          dispUnclaimed,
+          200,
+          26,
+          "Claim",
+          "Gagal",
+          "#10b981",
+          "#f43f5e",
+        );
+
+        const piesGrid = document.getElementById("repMonthlyPiesGrid");
+        piesGrid.innerHTML = "";
+        MONTHS.forEach((m, i) => {
+          const cl = Number(state.reportClaims[i]?.claimed || 0);
+          const un = Number(state.reportClaims[i]?.unclaimed || 0);
+          const box = document.createElement("div");
+          box.className =
+            "rounded-2xl bg-[#070b12]/90 border border-white/10 p-4 flex flex-col items-center";
+          box.innerHTML = `
+          <span class="text-xs font-bold text-white mb-2">${m.name}</span>
+          <canvas id="repMPie_${i}" class="w-full max-w-[140px] h-[130px]"></canvas>
+          <div class="w-full mt-2 pt-2 border-t border-white/10 text-[11px] font-mono space-y-1">
+            <div class="flex justify-between text-emerald-300"><span>Claimed:</span><span>${formatRp(cl)}</span></div>
+            <div class="flex justify-between text-rose-300"><span>Unclaimed:</span><span>${formatRp(un)}</span></div>
+          </div>
+        `;
+          piesGrid.appendChild(box);
+        });
+
+        MONTHS.forEach((_, i) => {
+          drawPie(
+            document.getElementById(`repMPie_${i}`),
+            state.reportClaims[i]?.claimed || 0,
+            state.reportClaims[i]?.unclaimed || 0,
+            130,
+            18,
+            "Claim",
+            "Gagal",
+            "#10b981",
+            "#f43f5e",
+          );
+        });
+
+        const logsWrap = document.getElementById("repLogsList");
+        if (state.reportLogs.length > 0) {
+          logsWrap.innerHTML = state.reportLogs
+            .slice(0, 12)
+            .map(
+              (lg) => `
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#070b12]/80 border border-white/10">
+            <div>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${lg.status === "claimed" ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">${lg.status === "claimed" ? "CLAIM (+INCOME)" : "UNCLAIMED"}</span>
+              <span class="text-slate-300 ml-2">${lg.monthName}</span>
+              <span class="text-slate-400 ml-2">${lg.note || "-"}</span>
+            </div>
+            <span class="font-bold ${lg.status === "claimed" ? "text-emerald-300" : "text-rose-300"}">${formatRp(lg.amount)}</span>
+          </div>
+        `,
+            )
+            .join("");
+        } else {
+          logsWrap.innerHTML =
+            '<p class="text-slate-500">Belum ada riwayat submit baru.</p>';
+        }
+
+        document.querySelectorAll(".rep-m-in").forEach((inp) => {
+          inp.addEventListener("change", (e) => {
+            pushUndoSnapshot();
+            const mIdx = Number(e.target.dataset.rm);
+            const field = e.target.dataset.rf;
+            const prevVal = Number(state.reportClaims[mIdx]?.[field] || 0);
+            const nextVal = Math.max(0, Number(e.target.value) || 0);
+            state.reportClaims[mIdx][field] = nextVal;
+            if (field === "claimed") {
+              const diff = nextVal - prevVal;
+              state.income[mIdx].affiliate = Math.max(
+                0,
+                Number(state.income[mIdx]?.affiliate || 0) + diff,
+              );
+            }
+            persistAndMergeSheetLink(false);
+            renderReportingSpace();
+            renderDashboard();
+          });
+        });
+      }
+
+      function renderWeeklyCampaignHub() {
+        const wrap = document.getElementById("weeklyCampaignHubGrid");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+
+        for (let w = 1; w <= 30; w++) {
+          const wk = state.weeklyCampaigns[w];
+          const card = document.createElement("div");
+          card.className =
+            "rounded-xl bg-[#070b12]/90 border border-white/10 p-3.5 space-y-2";
+          card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-teal-300">Minggu ke-${w}</span>
+            <a href="${wk.linkUrl || "#"}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-cyan-300 hover:underline">Buka Link ↗</a>
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400">Campaign Clipper (1 / Minggu)</label>
+            <input type="text" data-w="${w}" data-wf="clipperCampaign" value="${wk.clipperCampaign}" class="wk-in w-full mt-0.5 px-2.5 py-1 rounded-lg bg-[#0c1320] border border-white/10 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400">Affiliate Type (1 / Minggu)</label>
+            <input type="text" data-w="${w}" data-wf="affiliateType" value="${wk.affiliateType}" class="wk-in w-full mt-0.5 px-2.5 py-1 rounded-lg bg-[#0c1320] border border-white/10 text-xs text-teal-200" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400">Link Terhubung</label>
+            <input type="url" data-w="${w}" data-wf="linkUrl" value="${wk.linkUrl}" class="wk-in w-full mt-0.5 px-2.5 py-1 rounded-lg bg-[#0c1320] border border-cyan-500/25 font-mono text-[11px] text-cyan-300" />
+          </div>
+        `;
+          wrap.appendChild(card);
+        }
+
+        document.querySelectorAll(".wk-in").forEach((inp) => {
+          inp.addEventListener("change", (e) => {
+            pushUndoSnapshot();
+            const wNum = Number(e.target.dataset.w);
+            const field = e.target.dataset.wf;
+            state.weeklyCampaigns[wNum][field] = e.target.value;
+            persistAndMergeSheetLink(false);
+            renderWeeklyCampaignHub();
+          });
+        });
+      }
+
+      function renderChecklist() {
+        const wrap = document.getElementById("milestonePhasesContainer");
+        wrap.innerHTML = "";
+        let tot = 0,
+          doneCnt = 0;
+
+        MONTHLY_CHECKLIST.forEach((entry) => {
+          const card = document.createElement("div");
+          card.className = "panel-card rounded-2xl p-4 sm:p-5 space-y-3";
+          const itemsHtml = entry.items
+            .map((it) => {
+              tot++;
+              const ch = !!state.checks[it.id];
+              if (ch) doneCnt++;
+              return `
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5 cursor-pointer hover:bg-white/[0.04] transition">
+              <input type="checkbox" data-cid="${it.id}" ${ch ? "checked" : ""} class="ms-cb mt-0.5 w-4 h-4 accent-teal-400 cursor-pointer shrink-0" />
+              <div>
+                <p class="smooth-strike text-xs sm:text-sm font-semibold ${ch ? "line-through text-slate-500" : "text-white"}">${it.title}</p>
+                <p class="text-xs text-slate-400 mt-0.5">${it.note}</p>
+              </div>
+            </label>
+          `;
+            })
+            .join("");
+          card.innerHTML = `<span class="text-xs font-mono font-bold text-teal-300">${entry.month}</span><div class="space-y-2">${itemsHtml}</div>`;
+          wrap.appendChild(card);
+        });
+
+        const pct = tot ? Math.round((doneCnt / tot) * 100) : 0;
+        document.getElementById("milestonePctText").textContent = `${pct}%`;
+        document.getElementById("milestonePctBar").style.width = `${pct}%`;
+        document.getElementById("milestoneCountText").textContent =
+          `${doneCnt} / ${tot} tercapai`;
+
+        renderWeeklyCampaignHub();
+
+        document.querySelectorAll(".ms-cb").forEach((cb) => {
+          cb.addEventListener("change", (e) => {
+            pushUndoSnapshot();
+            state.checks[e.target.dataset.cid] = e.target.checked;
+            persistAndMergeSheetLink(false);
+            renderChecklist();
+          });
+        });
+      }
+
+      function populateFilterDropdowns() {
+        const shiftSel = document.getElementById("filterShift");
+        SHIFT_OPTIONS.forEach((s) => {
+          const el = document.createElement("option");
+          el.value = s;
+          el.textContent = s;
+          shiftSel.appendChild(el);
+        });
+
+        const slotSel = document.getElementById("filterSlot");
+        SLOT_OPTIONS.forEach((sl) => {
+          const el = document.createElement("option");
+          el.value = sl;
+          el.textContent = sl;
+          slotSel.appendChild(el);
+        });
+      }
+
+      function renderSchedule() {
+        const phF = document.getElementById("filterPhase").value;
+        const moF = document.getElementById("filterMonth").value;
+        const shF = document.getElementById("filterShift").value;
+        const slF = document.getElementById("filterSlot").value;
+        const q = document
+          .getElementById("filterSearch")
+          .value.trim()
+          .toLowerCase();
+
+        const tbody = document.getElementById("scheduleTableBody");
+        tbody.innerHTML = "";
+
+        const list = state.schedule
+          .map((r, i) => ({ r, i }))
+          .filter(({ r }) => {
+            if (phF !== "all" && r.phase !== phF) return false;
+            if (moF !== "all" && !r.date.startsWith(moF)) return false;
+            if (shF !== "all" && r.shiftValue !== shF) return false;
+            if (slF !== "all" && r.slotTime !== slF) return false;
+            if (
+              q &&
+              !`${r.date} ${r.dayName} ${r.shiftValue} ${r.slotTime} ${r.affTopic} ${r.clipTopic} ${r.note}`
+                .toLowerCase()
+                .includes(q)
+            )
+              return false;
+            return true;
+          });
+
+        document.getElementById("schedVisibleCount").textContent =
+          `Tampil: ${list.length} hari`;
+
+        list.forEach(({ r, i }) => {
+          const shiftSelectHtml = `
+          <select data-sidx="${i}" class="row-shift-sel w-full min-w-[165px] px-2.5 py-1.5 rounded-lg bg-[#070b12] border border-teal-500/30 font-mono text-[11px] text-teal-200">
+            ${SHIFT_OPTIONS.map((s) => `<option value="${s}" ${r.shiftValue === s ? "selected" : ""}>${s}</option>`).join("")}
+          </select>
+        `;
+
+          const slotSelectHtml = `
+          <select data-slotidx="${i}" class="row-slot-sel w-full min-w-[125px] px-2.5 py-1.5 rounded-lg bg-[#070b12] border border-cyan-500/30 font-mono text-[11px] text-cyan-200">
+            ${SLOT_OPTIONS.map((sl) => `<option value="${sl}" ${r.slotTime === sl ? "selected" : ""}>${sl}</option>`).join("")}
+          </select>
+        `;
+
+          const affColHtml =
+            r.phase === "making"
+              ? `
+          <div class="flex items-center gap-2 min-w-[165px]">
+            <input type="checkbox" data-idx="${i}" data-col="affDone" ${r.affDone ? "checked" : ""} class="v-cb w-4 h-4 accent-teal-400 cursor-pointer shrink-0" />
+            <input type="text" data-tidx="${i}" data-tcol="affTopic" value="${r.affTopic}" class="v-txt smooth-strike w-full px-2.5 py-1 rounded-lg bg-[#070b12] border border-white/10 focus:border-teal-400 text-xs outline-none ${r.affDone ? "line-through text-slate-500 opacity-75" : "text-teal-200"}" />
+          </div>
+        `
+              : `<span class="text-slate-400 italic">${r.affTopic}</span>`;
+
+          const clipColHtml =
+            r.phase === "making"
+              ? `
+          <div class="flex items-center gap-2 min-w-[165px]">
+            <input type="checkbox" data-idx="${i}" data-col="clipDone" ${r.clipDone ? "checked" : ""} class="v-cb w-4 h-4 accent-cyan-400 cursor-pointer shrink-0" />
+            <input type="text" data-tidx="${i}" data-tcol="clipTopic" value="${r.clipTopic}" class="v-txt smooth-strike w-full px-2.5 py-1 rounded-lg bg-[#070b12] border border-white/10 focus:border-cyan-400 text-xs outline-none ${r.clipDone ? "line-through text-slate-500 opacity-75" : "text-cyan-200"}" />
+          </div>
+        `
+              : `<span class="text-slate-400 italic">${r.clipTopic}</span>`;
+
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-white/[0.02] transition";
+          tr.innerHTML = `
+          <td class="py-2.5 px-3 font-mono whitespace-nowrap"><div class="font-bold text-white">${r.date}</div><div class="text-[11px] text-slate-400">${r.dayName}</div></td>
+          <td class="py-2.5 px-3 whitespace-nowrap text-[11px] font-mono ${r.phase === "research" ? "text-amber-300" : "text-teal-300"}">${r.phase === "research" ? "Fase 1: Research" : "Fase 2: Making"}</td>
+          <td class="py-2.5 px-3">${shiftSelectHtml}</td>
+          <td class="py-2.5 px-3">${slotSelectHtml}</td>
+          <td class="py-2.5 px-3">${affColHtml}</td>
+          <td class="py-2.5 px-3">${clipColHtml}</td>
+          <td class="py-2.5 px-3 text-slate-300 whitespace-normal min-w-[160px] leading-snug">${r.note}</td>
+        `;
+          tbody.appendChild(tr);
+        });
+
+        document.querySelectorAll(".row-shift-sel").forEach((sel) => {
+          sel.addEventListener("change", (e) => {
+            pushUndoSnapshot();
+            state.schedule[Number(e.target.dataset.sidx)].shiftValue =
+              e.target.value;
+            persistAndMergeSheetLink(false);
+            renderSchedule();
+          });
+        });
+
+        document.querySelectorAll(".row-slot-sel").forEach((sel) => {
+          sel.addEventListener("change", (e) => {
+            pushUndoSnapshot();
+            state.schedule[Number(e.target.dataset.slotidx)].slotTime =
+              e.target.value;
+            persistAndMergeSheetLink(false);
+            renderSchedule();
+          });
+        });
+
+        document.querySelectorAll(".v-cb").forEach((cb) => {
+          cb.addEventListener("change", (e) => {
+            pushUndoSnapshot();
+            const idx = Number(e.target.dataset.idx);
+            const col = e.target.dataset.col;
+            state.schedule[idx][col] = e.target.checked;
+            persistAndMergeSheetLink(false);
+            renderDashboard();
+            renderSchedule();
+          });
+        });
+
+        document.querySelectorAll(".v-txt").forEach((inp) => {
+          inp.addEventListener("change", (e) => {
+            pushUndoSnapshot();
+            const idx = Number(e.target.dataset.tidx);
+            const col = e.target.dataset.tcol;
+            state.schedule[idx][col] = e.target.value;
+            persistAndMergeSheetLink(false);
+          });
+        });
+      }
+
+      function exportCsv() {
+        const hdrs = [
+          "Tanggal",
+          "Hari",
+          "Fase",
+          "Shift CCO & Jam",
+          "Slot Waktu Konten",
+          "Video Affiliate",
+          "Status Affiliate",
+          "Video Clipping",
+          "Status Clipping",
+          "Catatan",
+        ];
+        const lines = [hdrs.join(",")];
+        state.schedule.forEach((r) => {
+          lines.push(
+            [
+              r.date,
+              r.dayName,
+              r.phase === "research"
+                ? "Fase 1: Research"
+                : "Fase 2: Making Content",
+              r.shiftValue,
+              r.slotTime,
+              r.affTopic,
+              r.phase === "making"
+                ? r.affDone
+                  ? "Selesai"
+                  : "Belum"
+                : "Persiapan",
+              r.clipTopic,
+              r.phase === "making"
+                ? r.clipDone
+                  ? "Selesai"
+                  : "Belum"
+                : "Persiapan",
+              r.note,
+            ]
+              .map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`)
+              .join(","),
+          );
+        });
+        const blob = new Blob(["\uFEFF" + lines.join("\n")], {
+          type: "text/csv;charset=utf-8;",
+        });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "Ahmad_Wahyu_Ummams_Goals_Schedule_205_Hari.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        notifyToast("CSV berhasil diunduh.");
+      }
+
+      document.querySelectorAll(".tab-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          checkAndExpireUndo(true);
+          const t = btn.dataset.tab;
+          document
+            .querySelectorAll(".tab-trigger")
+            .forEach((b) => b.classList.remove("nav-btn-active"));
+          btn.classList.add("nav-btn-active");
+          document
+            .querySelectorAll(".tab-content")
+            .forEach((s) => s.classList.add("hidden"));
+          document.getElementById(`panel-${t}`).classList.remove("hidden");
+          if (t === "dashboard") renderDashboard();
+          if (t === "checklist") renderChecklist();
+          if (t === "schedule") renderSchedule();
+          if (t === "reporting") renderReportingSpace();
+        });
+      });
+
+      document
+        .getElementById("btnSaveSheetLink")
+        .addEventListener("click", () => {
+          pushUndoSnapshot();
+          const raw = document.getElementById("repSheetUrlInput").value;
+          state.sheetUrl = normalizeSheetUrl(raw);
+          persistAndMergeSheetLink(true);
+        });
+
+      document
+        .getElementById("repViewModeSelect")
+        .addEventListener("change", renderReportingSpace);
+
+      document
+        .getElementById("repClaimForm")
+        .addEventListener("submit", (e) => {
+          e.preventDefault();
+          const mIdx = Number(document.getElementById("repInputMonth").value);
+          const status = document.getElementById("repInputStatus").value;
+          const amount = Math.max(
+            0,
+            Number(document.getElementById("repInputAmount").value) || 0,
+          );
+          const note = document.getElementById("repInputNote").value.trim();
+
+          if (amount <= 0) {
+            notifyToast("Masukkan nominal (Rp) lebih dari 0 terlebih dahulu.");
+            return;
+          }
+
+          pushUndoSnapshot();
+          if (!state.reportClaims[mIdx])
+            state.reportClaims[mIdx] = { claimed: 0, unclaimed: 0 };
+
+          if (status === "claimed") {
+            state.reportClaims[mIdx].claimed =
+              Number(state.reportClaims[mIdx].claimed || 0) + amount;
+            state.income[mIdx].affiliate =
+              Number(state.income[mIdx].affiliate || 0) + amount;
+            notifyToast(
+              `Claim ${formatRp(amount)} disubmit -> masuk Total Income & Chart.`,
+            );
+          } else {
+            state.reportClaims[mIdx].unclaimed =
+              Number(state.reportClaims[mIdx].unclaimed || 0) + amount;
+            notifyToast(
+              `Unclaimed ${formatRp(amount)} disubmit -> masuk Chart Unclaimed.`,
+            );
+          }
+
+          state.reportLogs.unshift({
+            monthName: MONTHS[mIdx].name,
+            status,
+            amount,
+            note,
+          });
+
+          document.getElementById("repInputAmount").value = "";
+          document.getElementById("repInputNote").value = "";
+
+          persistAndMergeSheetLink(false);
+          renderReportingSpace();
+          renderDashboard();
+        });
+
+      document
+        .getElementById("btnSaveManual")
+        .addEventListener("click", () => persistAndMergeSheetLink(true));
+      document.getElementById("btnUndo").addEventListener("click", () => {
+        checkAndExpireUndo(true);
+        if (!undoStack.length) return;
+        const prevSavedTs = state.lastSavedAt;
+        state = undoStack.pop();
+        state.lastSavedAt = prevSavedTs;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateUndoButton();
+        renderDashboard();
+        renderChecklist();
+        renderSchedule();
+        renderReportingSpace();
+        notifyToast("Perubahan terakhir dibatalkan (Undo).");
+      });
+
+      ["filterPhase", "filterMonth", "filterShift", "filterSlot"].forEach(
+        (id) => {
+          document
+            .getElementById(id)
+            .addEventListener("change", renderSchedule);
+        },
+      );
+      document
+        .getElementById("filterSearch")
+        .addEventListener("input", renderSchedule);
+      document
+        .getElementById("btnExportCsv")
+        .addEventListener("click", exportCsv);
+
+      document
+        .getElementById("btnLoadSampleIncome")
+        .addEventListener("click", () => {
+          pushUndoSnapshot();
+          MONTHS.forEach((m, i) => {
+            state.income[i] = {
+              affiliate: m.sampleAff,
+              clipping: m.sampleClip,
+            };
+          });
+          persistAndMergeSheetLink(false);
+          renderDashboard();
+          notifyToast("Contoh proyeksi dimuat.");
+        });
+
+      const modal = document.getElementById("resetModal");
+      document.getElementById("btnOpenReset").addEventListener("click", () => {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      });
+      document
+        .getElementById("btnCancelReset")
+        .addEventListener("click", () => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        });
+      document
+        .getElementById("btnConfirmReset")
+        .addEventListener("click", () => {
+          pushUndoSnapshot();
+          state = createInitialState();
+          persistAndMergeSheetLink(false);
+          renderDashboard();
+          renderChecklist();
+          renderSchedule();
+          renderReportingSpace();
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          notifyToast("Data direset ke awal.");
+        });
+
+      window.addEventListener("resize", () => {
+        if (
+          !document
+            .getElementById("panel-dashboard")
+            .classList.contains("hidden")
+        ) {
+          renderDashboard();
+        }
+        if (
+          !document
+            .getElementById("panel-reporting")
+            .classList.contains("hidden")
+        ) {
+          renderReportingSpace();
+        }
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        populateFilterDropdowns();
+        checkAndExpireUndo(false);
+        renderDashboard();
+        renderChecklist();
+        renderSchedule();
+        renderReportingSpace();
+        updateUndoButton();
+        setInterval(() => {
+          checkAndExpireUndo(true);
+        }, 30000);
+      });
+    </script>
+  </body>
+</html>
