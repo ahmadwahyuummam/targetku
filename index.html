@@ -4,6 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ahmad Wahyu Ummams' Goals — Content &amp; Affiliate Planner</title>
+
+    <!-- Logo Icon Multi-Device (Tab / Favicon & Home Screen) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="any"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%230a111e' stroke='%235eead4' stroke-width='3'/%3E%3Cpath d='M10 51 C19 41, 30 37, 42 38 C32 40, 21 45, 10 51 Z' fill='%23f5b916'/%3E%3Ccircle cx='31' cy='19' r='4.5' fill='%23ffffff'/%3E%3Cpath d='M17 44 C22 35, 26 29, 24 27 C22 25.5, 18 28.5, 15.5 31 C19 25.5, 24.5 23, 30.5 24.5 C36 24.5, 41 20.5, 46.5 15 C42 23, 36.5 29.5, 30.5 34 L23 43 Z' fill='%23ffffff'/%3E%3Cpath d='M27 44 L38 30 L44 37.5 L49.5 32.5 L55 44 L49.5 44 L45 38 L41 42.5 L37 37 L31 44 Z' fill='%23ffffff'/%3E%3Cpath d='M51 7 L53 12.5 L58.5 14.5 L53 16.5 L51 22 L49 16.5 L43.5 14.5 L49 12.5 Z' fill='%23f5b916'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a111e'/%3E%3Cpath d='M10 51 C19 41, 30 37, 42 38 C32 40, 21 45, 10 51 Z' fill='%23f5b916'/%3E%3Ccircle cx='31' cy='19' r='4.5' fill='%23ffffff'/%3E%3Cpath d='M17 44 C22 35, 26 29, 24 27 C22 25.5, 18 28.5, 15.5 31 C19 25.5, 24.5 23, 30.5 24.5 C36 24.5, 41 20.5, 46.5 15 C42 23, 36.5 29.5, 30.5 34 L23 43 Z' fill='%23ffffff'/%3E%3Cpath d='M27 44 L38 30 L44 37.5 L49.5 32.5 L55 44 L49.5 44 L45 38 L41 42.5 L37 37 L31 44 Z' fill='%23ffffff'/%3E%3Cpath d='M51 7 L53 12.5 L58.5 14.5 L53 16.5 L51 22 L49 16.5 L43.5 14.5 L49 12.5 Z' fill='%23f5b916'/%3E%3C/svg%3E"
+    />
+    <meta name="theme-color" content="#070b12" />
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -83,6 +98,7 @@
       class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex flex-col gap-2 max-w-sm w-auto sm:w-full pointer-events-none"
     ></div>
 
+    <!-- MODAL RESET -->
     <div
       id="resetModal"
       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
@@ -123,43 +139,117 @@
       </div>
     </div>
 
+    <!-- MODAL CLOUD SYNC -->
+    <div
+      id="cloudSyncModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+    >
+      <div
+        class="panel-card max-w-lg w-full rounded-2xl p-5 sm:p-6 border border-cyan-500/35 space-y-4"
+      >
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-white">
+              ☁️ Cloud Sync Lintas Device &amp; Akun
+            </h3>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              Opsional: masukkan URL JSON endpoint (misalnya Firebase Realtime
+              Database atau Google Apps Script Web App) agar perangkat lain
+              menarik pembaruan otomatis secara berkala.
+            </p>
+          </div>
+          <button
+            id="btnCloseCloudModal"
+            type="button"
+            class="px-2.5 py-1 rounded-lg text-xs bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1"
+            >URL JSON Endpoint</label
+          >
+          <input
+            id="cloudSyncUrlInput"
+            type="url"
+            placeholder="https://...-default-rtdb.firebaseio.com/targetku.json"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#070b12] border border-cyan-500/30 font-mono text-xs text-cyan-200 placeholder-slate-500 outline-none"
+          />
+        </div>
+        <div class="flex flex-wrap justify-end gap-2 pt-1">
+          <button
+            id="btnClearCloudUrl"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer"
+          >
+            Kosongkan URL
+          </button>
+          <button
+            id="btnSaveCloudSync"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition cursor-pointer"
+          >
+            Simpan &amp; Sync Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+
     <header
       class="sticky top-0 z-40 bg-[#070b12]/90 backdrop-blur-md border-b border-teal-500/15"
     >
       <div
-        class="max-w-7xl mx-auto px-3 sm:px-6 py-3.5 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4"
+        class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-4"
       >
-        <div class="flex items-center gap-3 min-w-0">
+        <!-- POJOK KIRI ATAS: LOGO ICON KECIL MULTI-DEVICE -->
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
           <div
-            class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-teal-500/25 via-cyan-500/20 to-amber-500/20 border border-teal-400/40 flex items-center justify-center shrink-0"
+            class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#0a111e] border border-teal-400/50 shadow-[0_0_12px_rgba(94,234,212,0.2)] flex items-center justify-center shrink-0 overflow-hidden"
+            title="Ahmad Wahyu Ummams' Goals"
           >
             <svg
-              class="w-5 h-5 sm:w-6 sm:h-6 text-teal-300"
-              viewBox="0 0 24 24"
+              class="w-4 h-4 sm:w-5 sm:h-5"
+              viewBox="0 0 64 64"
               fill="none"
-              stroke="currentColor"
-              stroke-width="2"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-label="Logo Goals"
             >
-              <rect x="3" y="4" width="18" height="18" rx="3" />
-              <path d="M16 2v4M8 2v4M3 10h18" />
-              <path d="M8 14h3v3H8zM13 14h3" />
+              <path
+                d="M10 51 C19 41, 30 37, 42 38 C32 40, 21 45, 10 51 Z"
+                fill="#f5b916"
+              />
+              <circle cx="31" cy="19" r="4.5" fill="#ffffff" />
+              <path
+                d="M17 44 C22 35, 26 29, 24 27 C22 25.5, 18 28.5, 15.5 31 C19 25.5, 24.5 23, 30.5 24.5 C36 24.5, 41 20.5, 46.5 15 C42 23, 36.5 29.5, 30.5 34 L23 43 Z"
+                fill="#ffffff"
+              />
+              <path
+                d="M27 44 L38 30 L44 37.5 L49.5 32.5 L55 44 L49.5 44 L45 38 L41 42.5 L37 37 L31 44 Z"
+                fill="#ffffff"
+              />
+              <path
+                d="M51 7 L53 12.5 L58.5 14.5 L53 16.5 L51 22 L49 16.5 L43.5 14.5 L49 12.5 Z"
+                fill="#f5b916"
+              />
             </svg>
           </div>
+
           <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <h1
-                class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate"
+                class="text-sm sm:text-xl font-extrabold tracking-tight text-white truncate"
               >
                 Ahmad Wahyu Ummams' Goals
               </h1>
               <span
-                class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30"
+                class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30"
               >
                 8 Des 2026 – 30 Jun 2027
               </span>
             </div>
             <p
-              class="text-xs text-slate-400 mt-0.5 line-clamp-2 sm:line-clamp-1"
+              class="text-[11px] sm:text-xs text-slate-400 mt-0.5 line-clamp-1"
             >
               205 Hari • 199 Hari Making Content • 1 Minggu = 1 Campaign Clipper
               &amp; Affiliate Type
@@ -170,27 +260,41 @@
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button
             id="btnSaveManual"
-            class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 flex items-center gap-1.5 transition cursor-pointer"
+            class="px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 flex items-center gap-1.5 transition cursor-pointer"
           >
             <span>💾</span> Save
           </button>
           <button
+            id="btnCopyShareLink"
+            class="px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/35 flex items-center gap-1.5 transition cursor-pointer"
+            title="Salin link berisi data tersimpan untuk dibuka di perangkat/akun lain"
+          >
+            <span>🔗</span> Copy Link
+          </button>
+          <button
+            id="btnOpenCloudSync"
+            class="px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/35 flex items-center gap-1.5 transition cursor-pointer"
+            title="Atur URL Cloud Sync agar otomatis terupdate di semua device"
+          >
+            <span>☁️</span> Cloud Sync
+          </button>
+          <button
             id="btnUndo"
             disabled
-            class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-500 border border-white/10 flex items-center gap-1.5 transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+            class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-500 border border-white/10 flex items-center gap-1.5 transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
             title="Undo otomatis reset ke 0 setelah 1x24 jam sejak Save"
           >
             <span>↩</span> Undo (<span id="undoCount">0</span>)
           </button>
           <button
             id="btnExportCsv"
-            class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/35 flex items-center gap-1.5 transition cursor-pointer"
+            class="px-3 py-2 rounded-xl text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/35 flex items-center gap-1.5 transition cursor-pointer"
           >
             Export CSV
           </button>
           <button
             id="btnOpenReset"
-            class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 transition cursor-pointer"
+            class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 transition cursor-pointer"
           >
             Reset
           </button>
@@ -201,31 +305,31 @@
         <div class="flex items-center gap-2 min-w-max">
           <button
             data-tab="dashboard"
-            class="tab-trigger nav-btn-active px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 transition cursor-pointer"
+            class="tab-trigger nav-btn-active px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 transition cursor-pointer"
           >
             📊 Dashboard &amp; Grafik Income
           </button>
           <button
             data-tab="checklist"
-            class="tab-trigger px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
+            class="tab-trigger px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
           >
             🎯 Checklist Target &amp; Pencapaian
           </button>
           <button
             data-tab="schedule"
-            class="tab-trigger px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
+            class="tab-trigger px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
           >
             🗓️ Jadwal Harian (205 Hari)
           </button>
           <button
             data-tab="reporting"
-            class="tab-trigger px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
+            class="tab-trigger px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
           >
             📡 Reporting Space
           </button>
           <button
             data-tab="youtube"
-            class="tab-trigger px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
+            class="tab-trigger px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-slate-300 hover:bg-white/5 transition cursor-pointer"
           >
             📺 YouTube Space
           </button>
@@ -305,7 +409,7 @@
               </h2>
               <p class="text-xs text-slate-400 mt-0.5">
                 Isi nominal Affiliate dan Clipping Lokal per bulan; klik Save
-                atau biarkan otomatis tersimpan.
+                lalu Copy Link jika ingin membuka di perangkat/akun lain.
               </p>
             </div>
             <button
@@ -446,8 +550,8 @@
                 🔗 Hubungan Mingguan: 1 Campaign Clipper &amp; Affiliate Type
               </h3>
               <p class="text-xs text-slate-400 mt-0.5">
-                Setiap minggu cukup 1 Campaign Clipper &amp; 1 Affiliate Type
-                beserta link-nya.
+                Kolom kosong siap diisi manual: 1 Campaign Clipper &amp; 1
+                Affiliate Type beserta link-nya per minggu.
               </p>
             </div>
             <span
@@ -899,7 +1003,6 @@
         id="panel-youtube"
         class="tab-content hidden space-y-5 sm:space-y-6"
       >
-        <!-- KPI Cards YouTube Space -->
         <div
           class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4"
         >
@@ -961,7 +1064,6 @@
           </div>
         </div>
 
-        <!-- Form Input Postingan YouTube -->
         <div
           class="panel-card rounded-2xl p-4 sm:p-5 space-y-4 border border-teal-400/25"
         >
@@ -1064,7 +1166,6 @@
           </form>
         </div>
 
-        <!-- Tabel 6 Kolom: Rekap Claim & Unclaimed Per Bulan & Total Keseluruhan (YouTube Space) -->
         <div class="panel-card rounded-2xl p-4 sm:p-5 space-y-4">
           <div
             class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"
@@ -1117,7 +1218,6 @@
           </div>
         </div>
 
-        <!-- Rangkuman Chart Reporting Space (Combo Chart + Pie Total Keseluruhan) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
           <div class="lg:col-span-8 panel-card rounded-2xl p-4 sm:p-5">
             <h2 class="text-base sm:text-lg font-bold text-white mb-3">
@@ -1147,7 +1247,6 @@
           </div>
         </div>
 
-        <!-- Diagram Lingkaran Setiap Bulan (7 Bulan) -->
         <div class="panel-card rounded-2xl p-4 sm:p-5 space-y-4">
           <h2 class="text-base sm:text-lg font-bold text-white">
             Diagram Lingkaran Engagement Setiap Bulan (7 Bulan)
@@ -1161,7 +1260,8 @@
     </main>
 
     <script>
-      const STORAGE_KEY = "ahmad_wahyu_ummams_goals_planner_v11";
+      const STORAGE_KEY = "ahmad_wahyu_ummams_goals_planner_v14";
+      const CLOUD_URL_KEY = "ahmad_wahyu_ummams_goals_cloud_url_v1";
       const MONTHLY_TARGET = 2000000;
       const UNDO_EXPIRY_MS = 24 * 60 * 60 * 1000;
       const YT_MILESTONE_VIEWS = 100000;
@@ -1392,37 +1492,15 @@
         "Produktivitas & Mindset",
       ];
 
+      // Kolom kosong agar bisa diisi secara manual
       function buildInitialWeeklyCampaigns() {
-        const defaults = [
-          {
-            clipper: "MY CLIPPERS — Podcast & Bisnis",
-            affiliate: "Affiliate Smart Desk & Tech",
-            url: "https://example.com/campaign-w1",
-          },
-          {
-            clipper: "MY CLIPPERS — Finansial & Karier",
-            affiliate: "Affiliate Fashion & Daily Carry",
-            url: "https://example.com/campaign-w2",
-          },
-          {
-            clipper: "AGUSTUS GO!!! — Kreator Lokal",
-            affiliate: "Affiliate Audio & Productivity",
-            url: "https://example.com/campaign-w3",
-          },
-          {
-            clipper: "MY CLIPPERS — AI & Workflow",
-            affiliate: "Affiliate Home & Workspace",
-            url: "https://example.com/campaign-w4",
-          },
-        ];
         const weeks = {};
         for (let w = 1; w <= 30; w++) {
-          const d = defaults[(w - 1) % defaults.length];
           weeks[w] = {
             weekNum: w,
-            clipperCampaign: `${d.clipper} (Mgg ${w})`,
-            affiliateType: `${d.affiliate} (Mgg ${w})`,
-            linkUrl: d.url,
+            clipperCampaign: "",
+            affiliateType: "",
+            linkUrl: "",
           };
         }
         return weeks;
@@ -1489,8 +1567,313 @@
         };
       }
 
+      /* =====================================================================
+         COMPACT SPARSE LINK CODEC (#s=...) + FULL LOCAL & CLOUD PERSISTENCE
+      ===================================================================== */
+      function bytesToB64Url(uint8Arr) {
+        let bin = "";
+        for (let i = 0; i < uint8Arr.length; i++) {
+          bin += String.fromCharCode(uint8Arr[i]);
+        }
+        return btoa(bin)
+          .replace(/\+/g, "-")
+          .replace(/\//g, "_")
+          .replace(/=+$/, "");
+      }
+
+      function b64UrlToBytes(b64u) {
+        let b64 = b64u.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      }
+
+      function buildSparsePayload(st) {
+        const p = { t: Number(st.lastSavedAt || Date.now()) };
+        const inc = {};
+        Object.keys(st.income || {}).forEach((k) => {
+          const a = Number(st.income[k]?.affiliate || 0);
+          const c = Number(st.income[k]?.clipping || 0);
+          if (a || c) inc[k] = [a, c];
+        });
+        if (Object.keys(inc).length) p.i = inc;
+
+        const rc = {};
+        Object.keys(st.reportClaims || {}).forEach((k) => {
+          const cl = Number(st.reportClaims[k]?.claimed || 0);
+          const un = Number(st.reportClaims[k]?.unclaimed || 0);
+          if (cl || un) rc[k] = [cl, un];
+        });
+        if (Object.keys(rc).length) p.rc = rc;
+
+        if (Array.isArray(st.reportLogs) && st.reportLogs.length) {
+          p.rl = st.reportLogs.slice(0, 12).map((x) => [
+            x.monthName,
+            x.status === "claimed" ? 1 : 0,
+            Number(x.amount || 0),
+            x.note || "",
+          ]);
+        }
+        if (st.sheetUrl) p.su = st.sheetUrl;
+
+        const ck = Object.keys(st.checks || {}).filter((k) => !!st.checks[k]);
+        if (ck.length) p.ck = ck;
+
+        if (Array.isArray(st.ytPosts) && st.ytPosts.length) {
+          p.yt = st.ytPosts.map((item) => [
+            Number(item.monthIdx ?? 0),
+            item.url || "",
+            Number(item.views || 0),
+            Number(item.likes || 0),
+            Number(item.comments || 0),
+          ]);
+        }
+
+        const wk = {};
+        Object.keys(st.weeklyCampaigns || {}).forEach((w) => {
+          const cur = st.weeklyCampaigns[w];
+          if (
+            cur &&
+            (cur.clipperCampaign || cur.affiliateType || cur.linkUrl)
+          ) {
+            wk[w] = [
+              cur.clipperCampaign || "",
+              cur.affiliateType || "",
+              cur.linkUrl || "",
+            ];
+          }
+        });
+        if (Object.keys(wk).length) p.wk = wk;
+
+        const defSched = buildInitialSchedule();
+        const sc = [];
+        (st.schedule || []).forEach((r, idx) => {
+          const d = defSched[idx];
+          const doneCode = (r.affDone ? 1 : 0) | (r.clipDone ? 2 : 0);
+          const shDiff = d && r.shiftValue !== d.shiftValue ? r.shiftValue : "";
+          const slDiff = d && r.slotTime !== d.slotTime ? r.slotTime : "";
+          const atDiff = d && r.affTopic !== d.affTopic ? r.affTopic : "";
+          const ctDiff = d && r.clipTopic !== d.clipTopic ? r.clipTopic : "";
+          if (doneCode || shDiff || slDiff || atDiff || ctDiff) {
+            sc.push([idx, doneCode, shDiff, slDiff, atDiff, ctDiff]);
+          }
+        });
+        if (sc.length) p.sc = sc;
+        return p;
+      }
+
+      function hydrateFromSparsePayload(p) {
+        const base = createInitialState();
+        if (!p || typeof p !== "object") return null;
+        base.lastSavedAt = Number(p.t || Date.now());
+
+        if (p.i && typeof p.i === "object") {
+          Object.keys(p.i).forEach((k) => {
+            const arr = p.i[k];
+            if (Array.isArray(arr) && base.income[k]) {
+              base.income[k] = {
+                affiliate: Number(arr[0] || 0),
+                clipping: Number(arr[1] || 0),
+              };
+            }
+          });
+        }
+        if (p.rc && typeof p.rc === "object") {
+          Object.keys(p.rc).forEach((k) => {
+            const arr = p.rc[k];
+            if (Array.isArray(arr) && base.reportClaims[k]) {
+              base.reportClaims[k] = {
+                claimed: Number(arr[0] || 0),
+                unclaimed: Number(arr[1] || 0),
+              };
+            }
+          });
+        }
+        if (Array.isArray(p.rl)) {
+          base.reportLogs = p.rl.map((arr) => ({
+            monthName: arr[0] || "",
+            status: arr[1] ? "claimed" : "unclaimed",
+            amount: Number(arr[2] || 0),
+            note: arr[3] || "",
+          }));
+        }
+        if (typeof p.su === "string") base.sheetUrl = p.su;
+        if (Array.isArray(p.ck)) {
+          p.ck.forEach((id) => {
+            base.checks[id] = true;
+          });
+        }
+        if (Array.isArray(p.yt)) {
+          base.ytPosts = p.yt.map((arr) => ({
+            monthIdx: Number(arr[0] ?? 0),
+            url: arr[1] || "",
+            views: Number(arr[2] || 0),
+            likes: Number(arr[3] || 0),
+            comments: Number(arr[4] || 0),
+          }));
+        }
+        if (p.wk && typeof p.wk === "object") {
+          Object.keys(p.wk).forEach((w) => {
+            const arr = p.wk[w];
+            if (Array.isArray(arr) && base.weeklyCampaigns[w]) {
+              base.weeklyCampaigns[w].clipperCampaign = arr[0] ?? "";
+              base.weeklyCampaigns[w].affiliateType = arr[1] ?? "";
+              base.weeklyCampaigns[w].linkUrl = arr[2] ?? "";
+            }
+          });
+        }
+        if (Array.isArray(p.sc)) {
+          p.sc.forEach((item) => {
+            if (!Array.isArray(item)) return;
+            const idx = Number(item[0]);
+            const row = base.schedule[idx];
+            if (!row) return;
+            const doneCode = Number(item[1] || 0);
+            row.affDone = !!(doneCode & 1);
+            row.clipDone = !!(doneCode & 2);
+            if (item[2]) row.shiftValue = item[2];
+            if (item[3]) row.slotTime = item[3];
+            if (item[4]) row.affTopic = item[4];
+            if (item[5]) row.clipTopic = item[5];
+          });
+        }
+        return base;
+      }
+
+      async function encodeCompactToken(st) {
+        const jsonStr = JSON.stringify(buildSparsePayload(st));
+        const rawBytes = new TextEncoder().encode(jsonStr);
+        if (typeof CompressionStream !== "undefined") {
+          try {
+            const cs = new CompressionStream("deflate");
+            const writer = cs.writable.getWriter();
+            writer.write(rawBytes);
+            writer.close();
+            const compBuf = await new Response(cs.readable).arrayBuffer();
+            return "z1." + bytesToB64Url(new Uint8Array(compBuf));
+          } catch {}
+        }
+        return "r1." + bytesToB64Url(rawBytes);
+      }
+
+      async function decodeCompactToken(token) {
+        if (!token || typeof token !== "string") return null;
+        try {
+          if (
+            token.startsWith("z1.") &&
+            typeof DecompressionStream !== "undefined"
+          ) {
+            const compBytes = b64UrlToBytes(token.slice(3));
+            const ds = new DecompressionStream("deflate");
+            const writer = ds.writable.getWriter();
+            writer.write(compBytes);
+            writer.close();
+            const rawBuf = await new Response(ds.readable).arrayBuffer();
+            const jsonStr = new TextDecoder().decode(rawBuf);
+            return hydrateFromSparsePayload(JSON.parse(jsonStr));
+          }
+          if (token.startsWith("r1.")) {
+            const rawBytes = b64UrlToBytes(token.slice(3));
+            const jsonStr = new TextDecoder().decode(rawBytes);
+            return hydrateFromSparsePayload(JSON.parse(jsonStr));
+          }
+        } catch {}
+        return null;
+      }
+
+      function normalizeLoadedState(parsed) {
+        if (!parsed || typeof parsed !== "object") return null;
+        if (!Array.isArray(parsed.schedule) || parsed.schedule.length !== 205)
+          return null;
+        if (!parsed.weeklyCampaigns)
+          parsed.weeklyCampaigns = buildInitialWeeklyCampaigns();
+        if (!parsed.reportClaims) {
+          parsed.reportClaims = {};
+          MONTHS.forEach((_, i) => {
+            parsed.reportClaims[i] = { claimed: 0, unclaimed: 0 };
+          });
+        }
+        if (!Array.isArray(parsed.reportLogs)) parsed.reportLogs = [];
+        if (!Array.isArray(parsed.ytPosts)) parsed.ytPosts = [];
+        if (typeof parsed.sheetUrl !== "string") parsed.sheetUrl = "";
+        if (!parsed.lastSavedAt) parsed.lastSavedAt = Date.now();
+        return parsed;
+      }
+
+      function readLocalState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return normalizeLoadedState(JSON.parse(raw));
+        } catch {}
+        return null;
+      }
+
+      function writeLocalState(st) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch {}
+      }
+
+      function getCloudUrl() {
+        try {
+          return (localStorage.getItem(CLOUD_URL_KEY) || "").trim();
+        } catch {
+          return "";
+        }
+      }
+
+      function setCloudUrl(u) {
+        try {
+          if (u) localStorage.setItem(CLOUD_URL_KEY, u.trim());
+          else localStorage.removeItem(CLOUD_URL_KEY);
+        } catch {}
+      }
+
+      async function pushToCloudIfConfigured() {
+        const url = getCloudUrl();
+        if (!url) return;
+        try {
+          await fetch(url, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(buildSparsePayload(state)),
+          });
+        } catch {}
+      }
+
+      async function pullFromCloudIfConfigured(showNotice = false) {
+        const url = getCloudUrl();
+        if (!url) return false;
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) return false;
+          const rawJson = await res.json();
+          const hydrated = normalizeLoadedState(
+            hydrateFromSparsePayload(rawJson) || rawJson,
+          );
+          if (
+            hydrated &&
+            Number(hydrated.lastSavedAt || 0) > Number(state.lastSavedAt || 0)
+          ) {
+            state = hydrated;
+            writeLocalState(state);
+            await syncHashFromState(state);
+            renderAllViews();
+            if (showNotice) {
+              notifyToast(
+                "Pembaruan terbaru dari Cloud Sync berhasil ditarik.",
+              );
+            }
+            return true;
+          }
+        } catch {}
+        return false;
+      }
+
       let undoStack = [];
-      let state = loadState();
+      let state = readLocalState() || createInitialState();
 
       function cloneState(obj) {
         return JSON.parse(JSON.stringify(obj));
@@ -1533,28 +1916,18 @@
         return "https://" + s;
       }
 
-      function loadState() {
+      async function syncHashFromState(st) {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return createInitialState();
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed.schedule) || parsed.schedule.length !== 205)
-            return createInitialState();
-          if (!parsed.weeklyCampaigns)
-            parsed.weeklyCampaigns = buildInitialWeeklyCampaigns();
-          if (!parsed.reportClaims) {
-            parsed.reportClaims = {};
-            MONTHS.forEach((_, i) => {
-              parsed.reportClaims[i] = { claimed: 0, unclaimed: 0 };
-            });
+          const token = await encodeCompactToken(st);
+          if (token) {
+            const targetHash = "#s=" + token;
+            if (window.location.hash !== targetHash) {
+              history.replaceState(null, "", targetHash);
+            }
           }
-          if (!Array.isArray(parsed.reportLogs)) parsed.reportLogs = [];
-          if (!Array.isArray(parsed.ytPosts)) parsed.ytPosts = [];
-          if (typeof parsed.sheetUrl !== "string") parsed.sheetUrl = "";
-          if (!parsed.lastSavedAt) parsed.lastSavedAt = Date.now();
-          return parsed;
+          return token;
         } catch {
-          return createInitialState();
+          return "";
         }
       }
 
@@ -1564,16 +1937,22 @@
           state.sheetUrl = normalizeExternalUrl(urlInput.value);
         }
         state.lastSavedAt = Date.now();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        writeLocalState(state);
+        syncHashFromState(state);
+        pushToCloudIfConfigured();
         renderReportingSpace();
         renderYouTubeSpace();
         if (showToastMsg) {
           notifyToast(
-            state.sheetUrl
-              ? "Data & Link Google Sheets tersimpan menyatu dengan page."
-              : "Perubahan tersimpan dengan mulus.",
+            "Tersimpan! Klik Copy Link untuk membuka data yang sama di perangkat/akun lain.",
           );
         }
+      }
+
+      async function buildShortShareLink() {
+        const token = await encodeCompactToken(state);
+        const baseHref = window.location.href.split("#")[0];
+        return token ? `${baseHref}#s=${token}` : window.location.href;
       }
 
       function formatRp(n) {
@@ -1594,7 +1973,7 @@
         setTimeout(() => {
           el.style.opacity = "0";
           setTimeout(() => el.remove(), 220);
-        }, 2300);
+        }, 2500);
       }
 
       function setupCanvas(canvas, hCss) {
@@ -2349,26 +2728,34 @@
         wrap.innerHTML = "";
 
         for (let w = 1; w <= 30; w++) {
-          const wk = state.weeklyCampaigns[w];
+          const wk = state.weeklyCampaigns[w] || {
+            clipperCampaign: "",
+            affiliateType: "",
+            linkUrl: "",
+          };
           const card = document.createElement("div");
           card.className =
             "rounded-xl bg-[#070b12]/90 border border-white/10 p-3.5 space-y-2";
           card.innerHTML = `
           <div class="flex items-center justify-between">
             <span class="text-xs font-mono font-bold text-teal-300">Minggu ke-${w}</span>
-            <a href="${wk.linkUrl || "#"}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-cyan-300 hover:underline">Buka Link ↗</a>
+            ${
+              wk.linkUrl
+                ? `<a href="${normalizeExternalUrl(wk.linkUrl)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-cyan-300 hover:underline">Buka Link ↗</a>`
+                : `<span class="text-[11px] font-mono text-slate-500">Belum ada link</span>`
+            }
           </div>
           <div>
             <label class="block text-[10px] text-slate-400">Campaign Clipper (1 / Minggu)</label>
-            <input type="text" data-w="${w}" data-wf="clipperCampaign" value="${wk.clipperCampaign}" class="wk-in w-full mt-0.5 px-2.5 py-1 rounded-lg bg-[#0c1320] border border-white/10 text-xs text-white" />
+            <input type="text" data-w="${w}" data-wf="clipperCampaign" value="${wk.clipperCampaign || ""}" placeholder="Isi manual campaign clipper..." class="wk-in w-full mt-0.5 px-2.5 py-1 rounded-lg bg-[#0c1320] border border-white/10 text-xs text-white placeholder-slate-500 outline-none" />
           </div>
           <div>
             <label class="block text-[10px] text-slate-400">Affiliate Type (1 / Minggu)</label>
-            <input type="text" data-w="${w}" data-wf="affiliateType" value="${wk.affiliateType}" class="wk-in w-full mt-0.5 px-2.5 py-1 rounded-lg bg-[#0c1320] border border-white/10 text-xs text-teal-200" />
+            <input type="text" data-w="${w}" data-wf="affiliateType" value="${wk.affiliateType || ""}" placeholder="Isi manual affiliate type..." class="wk-in w-full mt-0.5 px-2.5 py-1 rounded-lg bg-[#0c1320] border border-white/10 text-xs text-teal-200 placeholder-slate-500 outline-none" />
           </div>
           <div>
             <label class="block text-[10px] text-slate-400">Link Terhubung</label>
-            <input type="url" data-w="${w}" data-wf="linkUrl" value="${wk.linkUrl}" class="wk-in w-full mt-0.5 px-2.5 py-1 rounded-lg bg-[#0c1320] border border-cyan-500/25 font-mono text-[11px] text-cyan-300" />
+            <input type="url" data-w="${w}" data-wf="linkUrl" value="${wk.linkUrl || ""}" placeholder="https://..." class="wk-in w-full mt-0.5 px-2.5 py-1 rounded-lg bg-[#0c1320] border border-cyan-500/25 font-mono text-[11px] text-cyan-300 placeholder-slate-500 outline-none" />
           </div>
         `;
           wrap.appendChild(card);
@@ -2574,6 +2961,14 @@
         });
       }
 
+      function renderAllViews() {
+        renderDashboard();
+        renderChecklist();
+        renderSchedule();
+        renderReportingSpace();
+        renderYouTubeSpace();
+      }
+
       function exportCsv() {
         const hdrs = [
           "Tanggal",
@@ -2628,6 +3023,31 @@
         notifyToast("CSV berhasil diunduh.");
       }
 
+      async function applyHashTokenIfPresent(showNotice = false) {
+        const h = window.location.hash || "";
+        if (!h.startsWith("#s=")) return false;
+        const decoded = await decodeCompactToken(h.slice(3));
+        const valid = normalizeLoadedState(decoded);
+        if (!valid) return false;
+
+        const local = readLocalState();
+        if (
+          !local ||
+          Number(valid.lastSavedAt || 0) >= Number(local.lastSavedAt || 0)
+        ) {
+          state = valid;
+          writeLocalState(state);
+          renderAllViews();
+          if (showNotice) {
+            notifyToast(
+              "Data dari link berhasil dimuat & tersimpan di perangkat ini.",
+            );
+          }
+          return true;
+        }
+        return false;
+      }
+
       document.querySelectorAll(".tab-trigger").forEach((btn) => {
         btn.addEventListener("click", () => {
           checkAndExpireUndo(true);
@@ -2647,6 +3067,41 @@
           if (t === "youtube") renderYouTubeSpace();
         });
       });
+
+      const cloudModal = document.getElementById("cloudSyncModal");
+      document.getElementById("btnOpenCloudSync").addEventListener("click", () => {
+        document.getElementById("cloudSyncUrlInput").value = getCloudUrl();
+        cloudModal.classList.remove("hidden");
+        cloudModal.classList.add("flex");
+      });
+      document
+        .getElementById("btnCloseCloudModal")
+        .addEventListener("click", () => {
+          cloudModal.classList.add("hidden");
+          cloudModal.classList.remove("flex");
+        });
+      document
+        .getElementById("btnClearCloudUrl")
+        .addEventListener("click", () => {
+          setCloudUrl("");
+          document.getElementById("cloudSyncUrlInput").value = "";
+          notifyToast("URL Cloud Sync dikosongkan.");
+        });
+      document
+        .getElementById("btnSaveCloudSync")
+        .addEventListener("click", async () => {
+          const val = normalizeExternalUrl(
+            document.getElementById("cloudSyncUrlInput").value,
+          );
+          setCloudUrl(val);
+          cloudModal.classList.add("hidden");
+          cloudModal.classList.remove("flex");
+          if (val) {
+            await pullFromCloudIfConfigured(true);
+            await pushToCloudIfConfigured();
+            notifyToast("URL Cloud Sync disimpan & disinkronkan.");
+          }
+        });
 
       document
         .getElementById("btnSaveSheetLink")
@@ -2789,19 +3244,34 @@
       document
         .getElementById("btnSaveManual")
         .addEventListener("click", () => persistAndMergeSheetLink(true));
+
+      document
+        .getElementById("btnCopyShareLink")
+        .addEventListener("click", async () => {
+          state.lastSavedAt = Date.now();
+          writeLocalState(state);
+          const shareUrl = await buildShortShareLink();
+          history.replaceState(null, "", "#s=" + shareUrl.split("#s=")[1]);
+          try {
+            await navigator.clipboard.writeText(shareUrl);
+            notifyToast(
+              "Link berhasil disalin! Buka di perangkat/akun lain agar data langsung muncul.",
+            );
+          } catch {
+            prompt("Salin link berikut:", shareUrl);
+          }
+        });
+
       document.getElementById("btnUndo").addEventListener("click", () => {
         checkAndExpireUndo(true);
         if (!undoStack.length) return;
         const prevSavedTs = state.lastSavedAt;
         state = undoStack.pop();
         state.lastSavedAt = prevSavedTs;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        writeLocalState(state);
+        syncHashFromState(state);
         updateUndoButton();
-        renderDashboard();
-        renderChecklist();
-        renderSchedule();
-        renderReportingSpace();
-        renderYouTubeSpace();
+        renderAllViews();
         notifyToast("Perubahan terakhir dibatalkan (Undo).");
       });
 
@@ -2851,11 +3321,7 @@
           pushUndoSnapshot();
           state = createInitialState();
           persistAndMergeSheetLink(false);
-          renderDashboard();
-          renderChecklist();
-          renderSchedule();
-          renderReportingSpace();
-          renderYouTubeSpace();
+          renderAllViews();
           modal.classList.add("hidden");
           modal.classList.remove("flex");
           notifyToast("Data direset ke awal.");
@@ -2883,17 +3349,21 @@
         }
       });
 
-      window.addEventListener("DOMContentLoaded", () => {
+      window.addEventListener("hashchange", () => {
+        applyHashTokenIfPresent(true);
+      });
+
+      window.addEventListener("DOMContentLoaded", async () => {
         populateFilterDropdowns();
         checkAndExpireUndo(false);
-        renderDashboard();
-        renderChecklist();
-        renderSchedule();
-        renderReportingSpace();
-        renderYouTubeSpace();
+        renderAllViews();
         updateUndoButton();
+        await applyHashTokenIfPresent(false);
+        await pullFromCloudIfConfigured(false);
+
         setInterval(() => {
           checkAndExpireUndo(true);
+          pullFromCloudIfConfigured(true);
         }, 30000);
       });
     </script>
