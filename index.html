@@ -202,7 +202,6 @@
       <div
         class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-4"
       >
-        <!-- POJOK KIRI ATAS: LOGO ICON KECIL MULTI-DEVICE -->
         <div class="flex items-center gap-2 sm:gap-3 min-w-0">
           <div
             class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#0a111e] border border-teal-400/50 shadow-[0_0_12px_rgba(94,234,212,0.2)] flex items-center justify-center shrink-0 overflow-hidden"
@@ -281,20 +280,20 @@
           <button
             id="btnUndo"
             disabled
-            class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-500 border border-white/10 flex items-center gap-1.5 transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+            class="px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/80 text-slate-500 border border-white/10 flex items-center gap-1.5 transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
             title="Undo otomatis reset ke 0 setelah 1x24 jam sejak Save"
           >
             <span>↩</span> Undo (<span id="undoCount">0</span>)
           </button>
           <button
             id="btnExportCsv"
-            class="px-3 py-2 rounded-xl text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/35 flex items-center gap-1.5 transition cursor-pointer"
+            class="px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/35 flex items-center gap-1.5 transition cursor-pointer"
           >
             Export CSV
           </button>
           <button
             id="btnOpenReset"
-            class="px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 transition cursor-pointer"
+            class="px-3 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1.5 transition cursor-pointer"
           >
             Reset
           </button>
@@ -1072,8 +1071,13 @@
           >
             <div>
               <h2 class="text-base sm:text-lg font-bold text-white">
-                Input Postingan YouTube
+                Input Postingan YouTube (Otomatis Update Chart &amp; Status
+                100k)
               </h2>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Threshold 100.000 views: pas 100k = Hijau (Approved), lebih dari
+                100k (&gt; 100.000) = Ungu (Over).
+              </p>
             </div>
             <button
               id="btnLoadSampleYt"
@@ -1169,6 +1173,11 @@
               <h2 class="text-base sm:text-lg font-bold text-white">
                 Rekap Claim &amp; Unclaimed Per Bulan &amp; Total Keseluruhan
               </h2>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Kolom: 1. No • 2. Link Postingan YT • 3. Total Views • 4. Total
+                Like • 5. Total Komentar • 6. Status (100k = Hijau Approved,
+                &gt;100k = Ungu Over)
+              </p>
             </div>
             <div class="flex items-center gap-2 text-[11px] font-mono">
               <span
@@ -1250,7 +1259,7 @@
     </main>
 
     <script>
-      const STORAGE_KEY = "ahmad_wahyu_ummams_goals_planner_v14";
+      const STORAGE_KEY = "ahmad_wahyu_ummams_goals_planner_v15";
       const CLOUD_URL_KEY = "ahmad_wahyu_ummams_goals_cloud_url_v1";
       const MONTHLY_TARGET = 2000000;
       const UNDO_EXPIRY_MS = 24 * 60 * 60 * 1000;
@@ -1484,7 +1493,6 @@
         "Produktivitas & Mindset",
       ];
 
-      // Kolom kosong agar bisa diisi secara manual
       function buildInitialWeeklyCampaigns() {
         const weeks = {};
         for (let w = 1; w <= 30; w++) {
@@ -1559,9 +1567,6 @@
         };
       }
 
-      /* =====================================================================
-         COMPACT SPARSE LINK CODEC (#s=...) + FULL LOCAL & CLOUD PERSISTENCE
-      ===================================================================== */
       function bytesToB64Url(uint8Arr) {
         let bin = "";
         for (let i = 0; i < uint8Arr.length; i++) {
